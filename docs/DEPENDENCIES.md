@@ -1,44 +1,19 @@
-# Dependencies
 
-## Public Demo
+# Technology Overview
 
-The public demo package is distributed as a compiled Windows GUI binary:
+Coeus AI is a native Windows desktop application developed using modern C++.
 
-```text
-bin/CoeusAI.exe
-```
-
-Any required runtime DLLs should remain beside the executable.
-
----
-
-## Private Build Dependencies
-
-The private build uses a native C++ stack with dependencies such as:
+The primary technology stack includes:
 
 - C++20
-- MSVC / Visual Studio 2022 Build Tools
-- CMake
 - Skia
 - SDL2
 - OpenGL
-- vcpkg
-- libcurl
-- OpenSSL
-- SQLite
-- FAISS
-- fmt
-- xxHash
-- tree-sitter
-- nlohmann/json
-- ICU / HarfBuzz
+- CMake
+- Language model APIs
 
----
+Additional libraries and proprietary components support the application's internal functionality.
 
-## Dependency Notes
+Required runtime dependencies are distributed with the public demonstration package where applicable.
 
-This project demonstrates practical integration of several native libraries in a Windows C++ desktop application.
-
-The public release does not include instructions for rebuilding every dependency from source because the full source tree is private.
-
-The private development environment also contains a headless/testing build path, but that is not part of the public dependency package.
+The complete development dependency manifest and build configuration are private.
