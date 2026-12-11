@@ -1,25 +1,36 @@
-# Known Limitations
 
-## Public package scope
+# Coeus AI — Known Limitations
 
-The public repository is not a full source release. It is a portfolio/demo package with documentation, public evaluation reports, and a compiled Windows GUI demo release.
+## Public Release Scope
 
-## Source availability
+The public release is a portfolio demonstration and development milestone.
 
-The full source remains private. A private codebase review package can be shared on request, but it is not public.
+It is not a complete commercial product or an open-source software release.
 
-## Platform scope
+## Platform
 
-The demo release is currently Windows-focused.
+The public demonstration is Windows-focused.
 
-## Evaluation scope
+## Model Configuration
 
-The RepoGrounding reports are codebase-context benchmarks. They are not SWE-bench-style autonomous repair benchmarks and should not be interpreted as broad benchmark generalization.
+Some functionality depends on compatible language model providers, API credentials, and runtime configuration.
 
-## Private harness
+Model capabilities, availability, and usage costs may vary.
 
-The headless evaluation harness exists in the private development environment and is not included in the public package.
+## Evaluation Scope
 
-## Performance notes
+Published RepoGrounding results represent internally conducted prototype evaluations using a small controlled software-project fixture.
 
-Performance measurements should be interpreted only when tied to a specific build, machine, and scenario. Public performance claims should not be inferred from source-size metrics alone.
+They do not establish general-purpose reliability, autonomous software repair performance, or production readiness.
+
+## Performance
+
+Performance depends on the selected model, hardware, configuration, and task.
+
+Codebase size should not be interpreted as a measure of software quality or runtime performance.
+
+## Source Availability
+
+The full source code, internal architecture, algorithms, evaluation infrastructure, and proprietary implementation remain private.
+
+Additional demonstrations and selected technical review material may be available by arrangement.
