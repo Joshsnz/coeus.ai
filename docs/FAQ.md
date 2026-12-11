@@ -1,47 +1,46 @@
-# FAQ
+
+# Coeus AI — FAQ
 
 ## What is Coeus AI?
 
-Coeus AI is a native C++ desktop AI workspace for project-aware software assistance.
+Coeus AI is a native desktop workspace for context-aware AI assistance, local project interaction, and intelligent workflows.
 
-## Is this a web app?
+## Is this a web application?
 
-No. Coeus AI is a native Windows desktop application built with C++, Skia, SDL2, and OpenGL.
+No. Coeus AI is a native Windows desktop application developed using C++20, Skia, SDL2, and OpenGL.
 
-## What is the executable called?
+## How do I run the demonstration?
 
-The public demo executable is:
+Download the public demonstration package from GitHub Releases, extract the complete package, and launch `CoeusAI.exe`.
 
-```text
-CoeusAI.exe
-```
+## Is Coeus open source?
 
-## Is the full source code included?
+No. Coeus AI is proprietary software.
 
-No. This is a portfolio/demo repository. The full source code remains private.
+The public repository contains selected documentation, demonstration material, and evaluation summaries.
 
-## Is headless mode included?
+## What is the Context Lattice Engine?
 
-No. The public release is GUI-only. A separate headless build exists in the private development environment for testing and evaluation, but it is not included in this package.
+The Context Lattice Engine (CLE) is a proprietary context management subsystem developed to support relevant and consistent AI interactions.
 
-## Why is the source private?
+Its internal architecture and implementation remain private.
 
-The project contains proprietary runtime design, internal prompts, implementation details, and development artifacts.
+## Does Coeus require API keys?
 
-## What does the demo show?
+Some functionality may require compatible model-provider configuration and API credentials.
 
-The demo shows a compiled native desktop application and documents the architecture, feature set, build environment, and engineering work behind the project.
+Credentials are not included in the public release.
 
-## Does it need API keys?
+## Is Coeus production-ready?
 
-Some AI/model functionality may require provider configuration or API credentials that are not included in the public release.
+The public release is a portfolio demonstration and development milestone, not a production-ready commercial release.
 
-## What skills does this project demonstrate?
+## Can I request a technical demonstration?
 
-- C++20 desktop application development
-- Native GUI engineering
-- AI runtime design
-- Retrieval and project context systems
-- Tool execution architecture
-- Telemetry/debugging infrastructure
-- Windows build engineering
+Additional demonstrations and selected technical review material may be available by arrangement.
+
+See [Technical Review](PRIVATE_REVIEW_PACKAGE.md).
+
+## Licence
+
+See [Proprietary Software Notice](LICENCE.md).
