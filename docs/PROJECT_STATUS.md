@@ -1,15 +1,27 @@
-# Project Status
 
-Coeus AI is currently presented as a portfolio/demo release.
+# Coeus AI — Project Status
 
-## Current state
+Coeus AI is an independently developed proprietary AI desktop workspace.
 
-- Windows GUI demo release available through GitHub Releases.
-- Public documentation and evaluation reports available.
-- Full source remains private.
-- Private review package available on request.
-- Active development is currently paused/on hold while the project is presented as a technical portfolio case study.
+## Public Release
 
-## Private review status
+The public portfolio and demonstration release includes:
 
-A clean source scan and codebase structure review have been prepared for private review. The private package can include codebase metrics, source structure, private architecture notes, public evidence links, and selected source access depending on review context.
+- Compiled Windows desktop application
+- Public project documentation
+- Selected evaluation summaries
+- Demonstration and walkthrough material
+
+The public release represents a development milestone and should not be interpreted as a production-ready commercial release.
+
+## Research and Development
+
+Coeus explores configurable AI environments, context-aware assistance, and intelligent workflows.
+
+Detailed research, development plans, and proprietary implementation work remain private.
+
+## Technical Review
+
+Additional demonstrations and selected technical review material may be available by arrangement.
+
+See [Technical Review](PRIVATE_REVIEW_PACKAGE.md).
