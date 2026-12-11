@@ -1,119 +1,112 @@
-# Coeus AI — Project-Aware AI Desktop Workspace
 
-**Coeus AI** is a native C++ desktop AI workspace for working with software projects. It combines a custom Skia/SDL2 graphical interface, local project awareness, retrieval over codebases, tool/workflow execution, structured telemetry, and a private headless evaluation harness used to test repository-grounded behaviour.
+# Coeus AI — Context-Aware AI Desktop Workspace
 
-This public repository is a **portfolio/demo release**. The full source code remains private, but this package provides documentation, architecture notes, demo guidance, public evaluation reports, release material, and links to the compiled Windows GUI demo.
+**Coeus AI** is an independently developed, model-agnostic desktop workspace for context-aware AI assistance, local project interaction, and intelligent workflows.
 
-## What this is
+Built using modern C++ and a custom native graphical interface, Coeus explores a more configurable, transparent, and independent approach to working with language models.
 
-Coeus AI was built around the idea that an assistant should understand the **currently loaded project**, not just answer as a generic chatbot.
+**[Open Coeus AI website →](https://joshsnz.github.io/coeus.ai/)**
 
-The application is designed to:
+---
 
-- work against a local software project,
-- inspect project context,
-- retrieve relevant source files,
-- answer repository-aware engineering questions,
-- compare source files semantically,
-- identify absent features without hallucinating implementation,
-- preserve context across follow-up turns,
-- and present all of this through a native desktop interface.
+## Overview
 
-## Why it matters
+Coeus AI brings language model capabilities, local working context, configurable model providers, and intelligent workflows into a dedicated desktop application.
 
-A common failure mode in AI coding tools is that they sound confident while losing repository context, hallucinating unsupported features, or routing normal source questions into the wrong workflow.
+The project explores how AI assistance can become more relevant, inspectable, and adaptable to individual users and their working environments.
 
-Coeus AI explores a more structured approach:
+The public demonstration focuses on software-project assistance as a controlled and measurable application of these capabilities.
 
-- separate local project inventory from source evidence,
-- assemble answer context from actual project files,
-- route different user intents through different workflows,
-- distinguish semantic repository questions from patch/diff requests,
-- retain repository context across follow-up turns,
-- suppress internal trace/vector/project-storage artifacts from user-facing answers,
-- and validate repository-grounding behaviour through automated headless benchmark scenarios.
+## Core Capabilities
 
-## Architecture summary
+- Native Windows desktop application
+- Custom graphical user interface
+- Configurable language model providers
+- Local project awareness
+- Context-aware AI assistance
+- Source-grounded information retrieval
+- Conversation continuity
+- Semantic file comparison
+- Tool-assisted workflows
+- Runtime diagnostics
+- Automated behavioural evaluation
 
-Coeus AI uses a policy-first, compiled-turn architecture. User input is normalized into canonical turn state before retrieval, prompt assembly, validation, telemetry export, and final response handling. This reduces drift between what the user asked, what context was packed, and what the assistant is allowed to claim.
+## Context Lattice Engine
 
-At a high level, the system separates:
+Coeus incorporates the Context Lattice Engine (CLE), a proprietary context management subsystem developed to support relevant and consistent AI interactions.
 
-- native GUI surfaces,
-- project state and file inventory,
-- turn policy and routing,
-- retrieval/source evidence,
-- context assembly,
-- model/provider transport,
-- command/tool execution,
-- output validation and post-processing,
-- structured telemetry,
-- and private headless evaluation.
+The internal architecture, algorithms, decision mechanisms, and implementation of the CLE remain private.
 
-## Public demo
+## Technology
 
-The compiled Windows GUI demo is distributed through **GitHub Releases**, not committed directly into the repository.
+- C++20
+- Skia
+- SDL2
+- OpenGL
+- CMake
+- Language model APIs
 
-Download the latest release from:
+Additional proprietary components and supporting technologies provide the application's internal functionality.
 
-```text
-https://github.com/Joshsnz/coeus.ai/releases/latest
-```
+## Public Demonstration
 
-## RepoGrounding evaluation reports
+The compiled Windows demonstration is distributed through GitHub Releases.
 
-The included RepoGrounding reports are generated from a private headless evaluation harness. They are **codebase-context benchmarks**, not SWE-bench-style autonomous repair tests.
+**[Download Windows demo →](https://github.com/Joshsnz/coeus.ai/releases/latest)**
 
-They test behaviours such as:
+Some functionality may require compatible model-provider configuration and API credentials.
 
-- repository bootstrap,
-- source-grounded codebase QA,
-- runtime/source-flow tracing,
-- semantic file comparison,
-- negative grounding,
-- multi-turn continuity,
-- patch/diff routing discipline,
-- and internal artifact suppression.
+## Evaluation
 
-## Private codebase review package
+Coeus has been evaluated using private automated testing infrastructure.
 
-A separate private review package is available on request. A clean local source scan of the private native C++ source tree, excluding generated parser code, static assets, build output, vendor folders, and environment files, reports:
+Selected published RepoGrounding results include:
 
-| Metric | Value |
-|---|---:|
-| Files analyzed | 364 |
-| Total lines | 181,781 |
-| Code lines | 144,110 |
-| Reported complexity | 36,717 |
+| Evaluation | Core | Plus |
+| --- | ---: | ---: |
+| Controlled scenarios | 12/12 | 12/12 |
+| Repository QA turns | 13/13 | 14/14 |
+| Context retention | 13/13 | 14/14 |
+| Negative grounding | 3/3 | 4/4 |
+| Multi-turn scenarios | 1/1 | 2/2 |
 
-The private package can include:
+These are controlled, internally conducted prototype evaluations using a small software-project fixture.
 
-- clean `scc` codebase metrics,
-- source-tree/file-manifest evidence,
-- source-level architecture notes,
-- selected implementation evidence,
-- public evidence links,
-- selected screenshots,
-- RepoGrounding evaluation context,
-- and optional selected source or broader source access depending on review context.
+They do not establish general-purpose reliability, autonomous software repair performance, or production readiness.
 
-It excludes secrets, provider configuration, local traces, environment files, generated caches, build outputs, private project data, and unnecessary binaries.
+## Documentation
 
-## Documentation map
+- [Architecture overview](docs/ARCHITECTURE.md)
+- [Portfolio case study](docs/PORTFOLIO_CASE_STUDY.md)
+- [Demo guide](docs/DEMO_GUIDE.md)
+- [Technology overview](docs/DEPENDENCIES.md)
+- [Evaluation summaries](docs/evals/)
+- [Security and privacy](docs/SECURITY_AND_PRIVACY.md)
+- [Known limitations](docs/KNOWN_LIMITATIONS.md)
+- [Project status](docs/PROJECT_STATUS.md)
+- [Technical review](docs/PRIVATE_REVIEW_PACKAGE.md)
+- [FAQ](docs/FAQ.md)
 
-- `docs/ARCHITECTURE.md` — public architecture overview
-- `docs/PORTFOLIO_CASE_STUDY.md` — project story and technical case study
-- `docs/DEMO_GUIDE.md` — how to present the demo
-- `docs/evals/` — public RepoGrounding reports
-- `docs/SECURITY_AND_PRIVACY.md` — public/private boundary and data safety notes
-- `docs/KNOWN_LIMITATIONS.md` — honest scope boundaries
-- `docs/PROJECT_STATUS.md` — current status
-- `docs/FAQ.md` — common questions
+## Proprietary Software
 
-## Current status
+Coeus AI is proprietary software.
 
-Coeus AI is currently presented as a portfolio/demo release. The GUI demo and public reports are available, while the full source, private headless harness, private traces, provider configuration, and implementation internals remain private.
+This repository contains selected public demonstration material, documentation, and evaluation summaries. It is not an open-source release.
 
-## Portfolio summary
+Source code, internal architecture specifications, algorithms, prompts, development infrastructure, and proprietary research remain private.
 
-Coeus AI demonstrates native C++ application engineering, AI product architecture, project-aware retrieval, workflow/tool execution, source-grounding design, telemetry-driven debugging, and evaluation discipline.
+Additional demonstrations and selected technical review material may be available by arrangement.
+
+See [Proprietary Software Notice](docs/LICENCE.md).
+
+## Developer
+
+Joshua Skelton — Auckland, New Zealand
+
+- [Professional portfolio](https://joshsnz.github.io/Joshnzportfolio/)
+- [LinkedIn](https://linkedin.com/in/josh-skelton-280696281)
+- [Email](mailto:jlukeskelton@gmail.com)
+
+---
+
+Copyright (c) 2026 Joshua Skelton. All rights reserved.
