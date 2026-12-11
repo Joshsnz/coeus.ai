@@ -1,33 +1,44 @@
-# Security and Privacy
 
-## Public release boundary
+# Coeus AI — Security and Privacy
 
-The public Coeus repository is a portfolio/demo package. It includes documentation, generated evaluation reports, release material, and public-facing project notes.
+## Public Release
 
-It does not include:
+The public repository contains selected demonstration material, documentation, and evaluation summaries.
 
-- full private source code,
-- private prompts,
-- provider credentials,
-- private traces,
-- private project data,
-- local caches,
-- generated artifacts,
-- environment files,
-- or the private headless runner.
+Proprietary source code, internal architecture, prompts, credentials, private datasets, and development infrastructure are not included.
 
-## Local project caution
+## Local Information
 
-Coeus is designed around local project context. Users should avoid loading projects containing secrets unless they understand their model/provider configuration and data-flow risks.
+Coeus supports interactions involving local project information.
 
-## Provider configuration
+Users should avoid loading confidential or sensitive material unless they understand the application's configuration and associated data-flow risks.
 
-No API keys are bundled in the public repository. Provider configuration and secrets are intentionally excluded.
+## Model Providers
 
-## Telemetry and traces
+Depending on the selected model and configuration, information may be transmitted to external language model providers.
 
-Telemetry exists to support debugging and private evaluation. Public reports are sanitized/generated artifacts. Raw private traces are not included in the public package.
+Local application storage does not necessarily mean that all AI processing occurs locally.
 
-## Private review package
+Users should review the applicable provider's privacy policies, data-handling practices, and terms of service.
 
-A private codebase review package may be shared on request. That package excludes secrets, environment files, provider keys, local traces, generated caches, build output, and private project data.
+## Credentials
+
+API credentials are not included in the public demonstration package.
+
+Users are responsible for protecting their own provider credentials.
+
+## Evaluation Material
+
+Public evaluation summaries are selected and sanitised for publication.
+
+Private diagnostic records, internal evaluation infrastructure, and proprietary implementation material remain confidential.
+
+## Technical Review
+
+Additional demonstrations and selected technical review material may be available by arrangement.
+
+Disclosure of confidential technical material is subject to individual approval and appropriate confidentiality arrangements.
+
+## Release Limitations
+
+The public demonstration is not a claim of enterprise security certification or production-grade security assurance.
