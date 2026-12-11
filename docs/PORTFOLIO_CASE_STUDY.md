@@ -1,132 +1,113 @@
+
 # Coeus AI — Portfolio Case Study
 
 ## Summary
 
-Coeus AI is a native C++ desktop workspace for project-aware AI assistance. It was built to explore what sits around an LLM in a serious software tool: local project awareness, source retrieval, context assembly, tool execution, workflow routing, validation, telemetry, and repeatable evaluation.
+Coeus AI is an independently developed native C++ desktop workspace for context-aware AI assistance.
 
-The public package is a portfolio/demo release. The full source remains private, but the public repository includes the demo release, documentation, screenshots/video planning notes, and RepoGrounding evaluation reports.
+The project investigates how language models can be integrated into a dedicated software environment that gives users greater flexibility, context awareness, and visibility into AI-assisted work.
+
+The public demonstration focuses on software-project understanding and source-grounded assistance.
 
 ## Problem
 
-Generic chat assistants often fail in software-project contexts because they:
+Language models are powerful, but working with them across complex projects can introduce several challenges:
 
-- lose repository state,
-- answer from general knowledge instead of current source files,
-- hallucinate unsupported features,
-- misroute semantic source questions into patch/diff workflows,
-- rely on summaries as if they were proof,
-- and expose internal trace or storage artifacts in user-facing answers.
+- Maintaining relevant context across interactions
+- Obtaining answers grounded in available information
+- Understanding the basis of AI-generated responses
+- Managing ongoing work across conversations
+- Integrating AI capabilities into practical workflows
+- Adapting to different language model providers
+- Evaluating reliability and identifying failures
 
-Coeus AI was built to investigate a more structured approach.
+Coeus was developed to investigate these challenges within a dedicated desktop application.
 
-## Goal
+## Development Objectives
 
-The goal was to build a native desktop app that behaves like a project-aware workspace rather than a browser chatbot.
+The project aimed to create an AI workspace that supports:
 
-The system should:
-
-- load or work against a local project,
-- understand the project file surface,
-- retrieve relevant source context,
-- answer grounded engineering questions,
-- preserve follow-up context,
-- distinguish semantic questions from patch requests,
-- expose useful diagnostics,
-- and support private automated evaluation.
+- Configurable language model usage
+- Local project interaction
+- Context-aware assistance
+- Source-grounded answers
+- Conversation continuity
+- Tool-assisted workflows
+- Inspectable application behaviour
+- Repeatable evaluation
 
 ## Solution
 
-Coeus combines several layers:
+Coeus combines a custom native desktop interface with proprietary AI application technology.
 
-- **Native C++ GUI** using Skia/SDL2/OpenGL.
-- **Application/project state** for active project and conversation context.
-- **Compiled-turn policy pipeline** to normalize user turns into canonical state.
-- **Retrieval and context assembly** over local source/project files.
-- **Tool and command layer** for deterministic workflows.
-- **Validation and post-processing** to reduce unsupported claims and artifact leakage.
-- **Telemetry and headless runtime** for debugging and automated evaluation.
+The application incorporates the Context Lattice Engine (CLE), an independently developed context management subsystem intended to support relevant and consistent AI interactions.
 
-## What makes it more than a chatbot wrapper
+Detailed implementation specifications and internal decision mechanisms are confidential.
 
-The private source review confirms that Coeus has dedicated subsystems for:
+## Engineering Work
 
-- GUI rendering and interaction,
-- agent policy and runtime orchestration,
-- prompt construction and policy projection,
-- file context and inventory,
-- retrieval and context lattice assembly,
-- memory and summaries,
-- command/tool execution,
-- telemetry and export,
-- provider/model transport,
-- and private headless evaluation.
+The project involved:
 
-A clean local scan of the private native C++ source tree, excluding generated parser code, static assets, build output, vendor folders, and environment files, reports:
-
-| Metric | Value |
-|---|---:|
-| Files analyzed | 364 |
-| Total lines | 181,781 |
-| Code lines | 144,110 |
-| Reported complexity | 36,717 |
-
-These figures are used as codebase-scale evidence, not as a quality score.
+- Native C++ desktop application development
+- Custom graphical interface development
+- AI application architecture
+- Language model integration
+- Context-aware application design
+- Intelligent workflow development
+- Information retrieval
+- Automated behavioural testing
+- Runtime diagnostics
+- Technical documentation
+- Windows release packaging
 
 ## Evaluation
 
-The public repository includes RepoGrounding reports generated from the private headless evaluation harness.
+Private automated evaluation infrastructure was developed to investigate the application's behaviour across controlled software-project scenarios.
 
-These reports test:
+Selected published results include:
 
-- repository bootstrap,
-- source-grounded repository QA,
-- runtime/source-flow tracing,
-- semantic comparison,
-- negative grounding,
-- multi-turn continuity,
-- patch/diff routing discipline,
-- and internal artifact suppression.
+| Evaluation | Result |
+| --- | ---: |
+| RepoGrounding Core scenarios | 12/12 |
+| RepoGrounding Core QA turns | 13/13 |
+| RepoGrounding Plus scenarios | 12/12 |
+| RepoGrounding Plus QA turns | 14/14 |
 
-They do not claim SWE-bench performance or full autonomous software repair.
+The evaluations cover repository understanding, source-grounded assistance, conversational continuity, semantic comparison, and handling questions about absent functionality.
 
-## Public/private split
+These are internally conducted prototype evaluations using a small controlled repository. They are not claims of general-purpose reliability or autonomous software repair performance.
 
-Public:
+## Project Outcome
 
-- demo release,
-- rendered documentation,
-- evaluation scorecards,
-- architecture summary,
-- case study,
-- limitations,
-- security/privacy notes.
+The project produced:
 
-Private on request:
+- A native Windows desktop application
+- A compiled public demonstration release
+- Proprietary AI application technology
+- Private automated evaluation infrastructure
+- Published evaluation summaries
+- Technical and user-facing documentation
 
-- codebase metrics,
-- source tree and file manifest,
-- source-level architecture notes,
-- selected implementation evidence,
-- private source access depending on review context,
-- private telemetry/eval notes.
+## Skills Demonstrated
 
-Excluded:
+- Applied AI development
+- Software architecture
+- Context-aware application design
+- Native C++ engineering
+- Language model integration
+- Intelligent workflow design
+- Testing and evaluation
+- Technical problem-solving
+- Independent research and development
 
-- secrets,
-- provider keys,
-- environment files,
-- private traces,
-- generated caches,
-- build outputs,
-- private project data.
+## Availability
 
-## Skills demonstrated
+The public repository provides selected demonstration material and evaluation summaries.
 
-- Native C++ desktop application architecture.
-- AI application/product engineering.
-- Retrieval-backed codebase context.
-- Workflow/tool execution.
-- State and policy management.
-- Evaluation harness design.
-- Telemetry-driven debugging.
-- Public/private release packaging.
+The full source code, internal architecture, algorithms, and proprietary research remain private.
+
+Additional demonstrations and selected technical review material may be available by arrangement.
+
+---
+
+Copyright (c) 2026 Joshua Skelton. All rights reserved.
