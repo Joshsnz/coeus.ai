@@ -1,29 +1,23 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Coeus AI is a transparent, model-agnostic desktop LLM workspace for local context, source-grounded answers, tool workflows, telemetry, and reviewable AI execution.">
-  <title>Coeus AI — Transparent LLM Desktop Workspace</title>
+  <meta name="description" content="Coeus AI — an independently developed, model-agnostic native desktop workspace for context-aware AI assistance, project understanding and intelligent workflows.">
+
+  <title>Coeus AI — Context-Aware Desktop Workspace</title>
 
   <style>
     :root {
+      color-scheme: dark;
       --bg: #0f1115;
       --panel: #171a20;
-      --panel-2: #12161d;
       --text: #e8e8e8;
       --muted: #b8b8b8;
-      --muted-2: #8e98a6;
       --accent: #9bd18f;
-      --accent-soft: #162316;
-      --accent-border: #567a52;
       --border: #303743;
-      --border-soft: #242a33;
       --code: #101318;
-      --warning: #f0c36a;
-      --blue: #86b7ff;
-      --violet: #bca7ff;
-      --cyan: #8dd9e8;
     }
 
     * {
@@ -36,87 +30,79 @@
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at top left, rgba(155, 209, 143, 0.09), transparent 34rem),
-        radial-gradient(circle at top right, rgba(155, 209, 143, 0.045), transparent 30rem),
-        var(--bg);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
       color: var(--text);
-      line-height: 1.6;
+      background:
+        radial-gradient(circle at top left, #1c2922, transparent 36rem),
+        var(--bg);
     }
 
     main {
       max-width: 1160px;
-      margin: 0 auto;
-      padding: 28px 24px 84px;
+      margin: auto;
+      padding: 28px 24px 72px;
     }
 
     a {
       color: var(--accent);
     }
 
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: #d8e8d4;
-      background: rgba(155, 209, 143, 0.08);
-      border: 1px solid rgba(155, 209, 143, 0.16);
-      padding: 0.08rem 0.28rem;
-      border-radius: 0.35rem;
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
     }
 
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 48px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .portfolio-back {
-      display: inline-block;
-      border: 1px solid var(--accent-border);
-      border-radius: 999px;
-      padding: 9px 14px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
-
-    .portfolio-back:hover {
-      border-color: var(--accent);
-    }
-
-    .nav {
+    .topbar,
+    nav,
+    .actions,
+    .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      align-items: center;
     }
 
-    .nav a {
+    .topbar {
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 48px;
+    }
+
+    nav a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
-    .nav a:hover {
-      color: var(--accent);
+    .button {
+      display: inline-block;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 15px;
+      text-decoration: none;
+      color: var(--text);
+      background: #12161d;
     }
 
-    .eyebrow {
+    .button.primary {
       color: var(--accent);
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-      letter-spacing: 0.02em;
+      background: #162316;
+      border-color: #567a52;
+    }
+
+    .button:hover,
+    nav a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
     }
 
     h1 {
-      font-size: clamp(2.4rem, 5vw, 4.5rem);
-      line-height: 1.04;
-      margin: 0 0 18px;
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      line-height: 1.05;
+      margin: 12px 0 20px;
     }
 
     h2 {
@@ -125,190 +111,116 @@
     }
 
     h3 {
-      margin-top: 0;
-      margin-bottom: 8px;
+      font-size: 1.08rem;
+      margin: 0 0 8px;
     }
 
     p {
-      margin-top: 0;
-    }
-
-    .hero {
-      padding: 8px 0 18px;
-    }
-
-    .hero-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(330px, 0.92fr);
-      gap: 28px;
-      align-items: start;
-    }
-
-    @media (max-width: 940px) {
-      .hero-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .lead {
-      max-width: 920px;
+      margin: 0 0 14px;
       color: var(--muted);
-      font-size: 1.14rem;
     }
 
-    .hero-focus {
-      max-width: 980px;
-      color: var(--text);
-      font-size: 1.25rem;
-      line-height: 1.55;
-    }
-
-    .timeline-pill {
-      display: inline-block;
-      border: 1px solid rgba(155, 209, 143, 0.32);
-      background: rgba(155, 209, 143, 0.08);
-      color: var(--accent);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.9rem;
-      margin-bottom: 18px;
-    }
-
-    .hero-callout {
-      border: 1px solid rgba(155, 209, 143, 0.32);
-      background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.075), rgba(23, 26, 32, 0.94)),
-        var(--panel);
-      border-radius: 18px;
-      padding: 20px;
-      margin-top: 26px;
-      max-width: 980px;
-    }
-
-    .hero-callout p {
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .hero-callout p:last-child {
+    p:last-child {
       margin-bottom: 0;
     }
 
-    .hero-callout strong {
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+    }
+
+    .lead {
+      font-size: 1.12rem;
+      max-width: 850px;
+    }
+
+    .hero-focus {
+      font-size: 1.3rem;
       color: var(--text);
     }
 
-    .hero-visual {
-      border: 1px solid rgba(155, 209, 143, 0.34);
-      background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.055), rgba(16, 19, 24, 0.96)),
-        var(--panel);
-      border-radius: 18px;
-      padding: 18px;
-      margin: 0;
+    .hero-layout,
+    .split {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 26px;
+      align-items: start;
     }
 
-    .hero-visual img {
+    .card,
+    .notice,
+    figure,
+    details {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .accent {
+      border-color: #567a52;
+      background: linear-gradient(135deg, #1b2920, #171a20);
+    }
+
+    figure {
+      margin: 0;
+      padding: 16px;
+    }
+
+    figure img {
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #0f1115;
     }
 
-    .hero-visual figcaption {
+    figcaption {
+      font-size: 0.88rem;
       color: var(--muted);
-      font-size: 0.94rem;
       margin-top: 12px;
     }
 
-    .hero-metric-grid {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: 16px;
+    }
+
+    .two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
-    .hero-metric {
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    .metric {
       background: var(--code);
-      padding: 12px;
-    }
-
-    .hero-metric span {
-      display: block;
-      color: var(--muted-2);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
-    }
-
-    .hero-metric strong {
-      display: block;
-      color: var(--text);
-      font-size: 1.05rem;
-      line-height: 1.25;
-    }
-
-    .hero-value-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 22px;
-      max-width: 980px;
-    }
-
-    .hero-value-card {
-      border: 1px solid rgba(155, 209, 143, 0.26);
-      background: rgba(155, 209, 143, 0.065);
-      border-radius: 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 14px;
     }
 
-    .hero-value-card strong {
+    .metric strong {
       display: block;
-      color: var(--accent);
-      margin-bottom: 5px;
+      font-size: 1.55rem;
+      line-height: 1.2;
     }
 
-    .hero-value-card span {
+    .metric span {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.85rem;
     }
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .button {
-      display: inline-block;
+    .tag {
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 10px 16px;
-      color: var(--text);
-      background: var(--panel-2);
-      text-decoration: none;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .button:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .button.primary {
-      border-color: var(--accent-border);
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .button.muted {
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
@@ -316,2438 +228,878 @@
       margin-top: 54px;
     }
 
+    .actions {
+      margin-top: 22px;
+    }
+
     .notice {
-      border: 1px solid var(--border);
-      background: rgba(23, 26, 32, 0.88);
-      border-radius: 18px;
-      padding: 22px;
-      margin-top: 28px;
-    }
-
-    .notice strong {
-      color: var(--text);
-    }
-
-    .notice p:last-child {
-      margin-bottom: 0;
-    }
-
-    .notice.public-private {
-      border-color: rgba(155, 209, 143, 0.32);
-      background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.07), rgba(23, 26, 32, 0.92)),
-        var(--panel);
-    }
-
-    .reviewer-note {
-      border: 1px solid rgba(155, 209, 143, 0.32);
-      background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.07), rgba(16, 19, 24, 0.96)),
-        var(--panel);
-      border-radius: 18px;
-      padding: 20px;
       margin-top: 20px;
     }
 
-    .reviewer-note p {
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .reviewer-note p:last-child {
-      margin-bottom: 0;
-    }
-
-    .reviewer-note strong {
-      color: var(--text);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .grid.two {
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-    }
-
-    .card {
-      border: 1px solid var(--border);
-      background: rgba(23, 26, 32, 0.92);
-      border-radius: 18px;
-      padding: 22px;
-    }
-
-    .card p,
-    .card li {
-      color: var(--muted);
-    }
-
-    .card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.16fr) minmax(300px, 0.84fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) {
-      .split {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .executive-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .executive-card {
-      border: 1px solid rgba(155, 209, 143, 0.3);
-      background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.07), rgba(16, 19, 24, 0.96)),
-        var(--panel);
-      border-radius: 18px;
-      padding: 20px;
-    }
-
-    .executive-card span {
-      display: block;
-      color: var(--muted-2);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 6px;
-    }
-
-    .executive-card strong {
-      display: block;
-      color: var(--text);
-      font-size: 1.2rem;
-      line-height: 1.25;
-      margin-bottom: 8px;
-    }
-
-    .executive-card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 0;
-    }
-
-    .proof-path {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .proof-step {
-      border: 1px solid var(--border);
-      background: rgba(16, 19, 24, 0.88);
-      border-radius: 15px;
-      padding: 16px;
-    }
-
-    .proof-step strong {
-      display: block;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .proof-step p {
-      color: var(--muted);
-      font-size: 0.93rem;
-      margin-bottom: 0;
-    }
-
-    .story-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .story-card {
-      border: 1px solid var(--border);
-      background: rgba(16, 19, 24, 0.86);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .story-card h3 {
-      font-size: 1rem;
-      color: var(--text);
-      margin-bottom: 7px;
-    }
-
-    .story-card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 0;
-    }
-
-    .comparison-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: rgba(23, 26, 32, 0.92);
-      margin-top: 18px;
-    }
-
-    .comparison-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 780px;
-      font-size: 0.95rem;
-    }
-
-    .comparison-table th,
-    .comparison-table td {
-      text-align: left;
-      padding: 14px;
-      border-bottom: 1px solid var(--border-soft);
-      vertical-align: top;
-    }
-
-    .comparison-table th {
-      background: var(--code);
-      color: var(--text);
-    }
-
-    .comparison-table td {
-      color: var(--muted);
-      background: rgba(23, 26, 32, 0.72);
-    }
-
-    .comparison-table tr:last-child td {
-      border-bottom: 0;
-    }
-
-    .comparison-table strong {
-      color: var(--text);
-    }
-
-    .value-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .value-pill {
-      border: 1px solid rgba(155, 209, 143, 0.28);
-      background: rgba(155, 209, 143, 0.07);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .value-pill strong {
-      display: block;
-      color: var(--accent);
-      margin-bottom: 5px;
-    }
-
-    .value-pill span {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .tool-flow {
-      display: grid;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .tool-step {
-      border: 1px solid var(--border);
-      background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.035), rgba(16, 19, 24, 0.96)),
-        var(--code);
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    .tool-step strong {
-      color: var(--accent);
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .tag {
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 9px;
-      color: var(--muted);
-      font-size: 0.85rem;
-      background: var(--code);
-    }
-
-    .tag.strong {
-      color: var(--accent);
-      border-color: rgba(155, 209, 143, 0.32);
-      background: rgba(155, 209, 143, 0.08);
-    }
-
-    .metric {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      background: var(--code);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      white-space: pre-wrap;
-      color: #dcdcdc;
-      overflow-x: auto;
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      margin: 18px 0;
-    }
-
-    .stat {
-      border: 1px solid var(--border);
-      background: var(--code);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .stat-label {
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .stat-value {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-top: 4px;
-    }
-
-    .impact-grid,
-    .grounding-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    .impact-card,
-    .grounding-card {
-      border: 1px solid rgba(155, 209, 143, 0.28);
-      background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.055), rgba(16, 19, 24, 0.95)),
-        var(--code);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .impact-card span,
-    .grounding-card span {
-      display: block;
-      color: var(--muted-2);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 6px;
-    }
-
-    .impact-card strong,
-    .grounding-card strong {
-      display: block;
-      color: var(--text);
-      font-size: 1.35rem;
-      line-height: 1.2;
-      margin-bottom: 8px;
-    }
-
-    .impact-card p,
-    .grounding-card p {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 0;
-    }
-
-    .grounding-table {
-      width: 100%;
-      border-collapse: collapse;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      margin-top: 18px;
-      font-size: 0.95rem;
-    }
-
-    .grounding-table th,
-    .grounding-table td {
-      text-align: left;
-      padding: 14px;
-      border-bottom: 1px solid var(--border-soft);
-      vertical-align: top;
-    }
-
-    .grounding-table th {
-      background: var(--code);
-      color: var(--text);
-    }
-
-    .grounding-table td {
-      color: var(--muted);
-      background: rgba(23, 26, 32, 0.72);
-    }
-
-    .grounding-table tr:last-child td {
-      border-bottom: 0;
-    }
-
-    .result-pill {
-      display: inline-block;
-      color: var(--accent);
-      border: 1px solid rgba(155, 209, 143, 0.28);
-      background: rgba(155, 209, 143, 0.08);
-      border-radius: 999px;
-      padding: 3px 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .doc-accordion {
-      display: grid;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    details.doc-section {
-      border: 1px solid var(--border);
-      background: rgba(23, 26, 32, 0.92);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    details.doc-section summary {
-      cursor: pointer;
-      padding: 16px 18px;
-      color: var(--accent);
-      font-weight: 700;
-      list-style: none;
-    }
-
-    details.doc-section summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.doc-section summary::after {
-      content: " +";
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    details.doc-section[open] summary::after {
-      content: " −";
-    }
-
-    .doc-content {
-      padding: 0 18px 18px;
-      color: var(--muted);
-    }
-
-    .doc-content ul {
-      margin-top: 10px;
-    }
-
-    .scorecard-wrap {
-      margin-top: 16px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: #f6f7f4;
-    }
-
-    .scorecard-wrap img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-    }
-
-    .video-card {
-      border: 1px solid var(--accent-border);
-      background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.08), rgba(23, 26, 32, 0.82)),
-        var(--panel);
-      border-radius: 18px;
-      padding: 24px;
-    }
-
-    .video-frame {
-      position: relative;
-      width: 100%;
+    .video {
       aspect-ratio: 16 / 9;
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
-      background: #0c0f13;
+      background: var(--code);
       margin-top: 18px;
     }
 
-    .video-frame iframe {
-      position: absolute;
-      inset: 0;
+    .video iframe {
       width: 100%;
       height: 100%;
       border: 0;
     }
 
-    .video-caption {
-      color: var(--muted);
-      margin-top: 12px;
-      font-size: 0.95rem;
-    }
-
-    .cle-panel {
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.045), rgba(18, 22, 29, 0.96)),
-        var(--panel);
-      padding: 24px;
-    }
-
-    .diagram-wrap {
-      margin-top: 22px;
-      border: 1px solid rgba(155, 209, 143, 0.32);
-      background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.055), rgba(16, 19, 24, 0.92)),
-        rgba(16, 19, 24, 0.84);
-      border-radius: 18px;
-      padding: 16px;
-    }
-
-    .diagram-header {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 14px;
-    }
-
-    .diagram-header h3 {
-      margin: 0;
-      font-size: 1.05rem;
-    }
-
-    .diagram-header p {
-      color: var(--muted);
-      max-width: 720px;
-      font-size: 0.94rem;
-      margin: 6px 0 0;
-    }
-
-    .diagram-shell {
+    .table-wrap {
       overflow-x: auto;
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      background: #0f1115;
     }
 
-    .diagram-shell img {
-      display: block;
+    table {
+      border-collapse: collapse;
       width: 100%;
-      min-width: 980px;
-      height: auto;
+      min-width: 420px;
     }
 
-    .diagram-fallback {
-      padding: 24px;
+    th,
+    td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--code);
+    }
+
+    td {
       color: var(--muted);
     }
 
-    .diagram-note {
-      color: var(--muted-2);
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    details {
+      margin-bottom: 10px;
+      padding: 15px 20px;
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 650;
+    }
+
+    details p,
+    details ul {
+      margin-top: 12px;
+    }
+
+    li {
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+      padding-top: 24px;
       font-size: 0.9rem;
-      margin: 12px 0 0;
     }
 
-    .diagram-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .pipeline-map {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(120px, 1fr));
-      gap: 12px;
-      margin-top: 22px;
-    }
-
-    @media (max-width: 1000px) {
-      .pipeline-map {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media (max-width: 640px) {
-      .pipeline-map {
+    @media (max-width: 850px) {
+      .hero-layout,
+      .split,
+      .two {
         grid-template-columns: 1fr;
       }
     }
 
-    .pipeline-card {
-      position: relative;
-      border: 1px solid var(--border);
-      background: rgba(16, 19, 24, 0.92);
-      border-radius: 16px;
-      padding: 16px;
-      min-height: 150px;
-    }
+    @media (max-width: 480px) {
+      main {
+        padding: 20px 16px 48px;
+      }
 
-    .pipeline-card::after {
-      content: "";
-      position: absolute;
-      right: -12px;
-      top: 50%;
-      width: 12px;
-      height: 1px;
-      background: var(--border);
-    }
+      .card,
+      .notice {
+        padding: 17px;
+      }
 
-    .pipeline-card:last-child::after {
-      display: none;
-    }
-
-    @media (max-width: 1000px) {
-      .pipeline-card::after {
-        display: none;
+      .topbar {
+        margin-bottom: 30px;
       }
     }
 
-    .pipeline-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      border: 1px solid rgba(155, 209, 143, 0.35);
-      color: var(--accent);
-      background: rgba(155, 209, 143, 0.08);
-      font-weight: 800;
-      font-size: 0.82rem;
-      margin-bottom: 12px;
-    }
-
-    .pipeline-card h3 {
-      font-size: 1rem;
-      margin-bottom: 6px;
-    }
-
-    .pipeline-card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 0;
-    }
-
-    .truth-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .truth-card {
-      border: 1px solid var(--border);
-      background: rgba(16, 19, 24, 0.86);
-      border-radius: 15px;
-      padding: 16px;
-    }
-
-    .truth-card h3 {
-      font-size: 0.98rem;
-      margin-bottom: 7px;
-    }
-
-    .truth-card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 0;
-    }
-
-    .truth-line {
-      height: 4px;
-      width: 44px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      background: var(--accent);
-    }
-
-    .truth-line.blue { background: var(--blue); }
-    .truth-line.violet { background: var(--violet); }
-    .truth-line.cyan { background: var(--cyan); }
-    .truth-line.warning { background: var(--warning); }
-
-    .compiled-example {
-      display: grid;
-      gap: 18px;
-      margin-top: 18px;
-    }
-
-    .example-card {
-      border: 1px solid var(--border);
-      background: rgba(23, 26, 32, 0.92);
-      border-radius: 18px;
-      padding: 22px;
-    }
-
-    .example-question {
-      border: 1px solid rgba(155, 209, 143, 0.28);
-      background: rgba(155, 209, 143, 0.07);
-      border-radius: 14px;
-      padding: 14px 16px;
-      color: #e7f3e4;
-      margin: 14px 0 18px;
-    }
-
-    .stage-table {
-      width: 100%;
-      border-collapse: collapse;
-      overflow: hidden;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      font-size: 0.94rem;
-    }
-
-    .stage-table th,
-    .stage-table td {
-      text-align: left;
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border-soft);
-      vertical-align: top;
-    }
-
-    .stage-table th {
-      color: var(--text);
-      background: rgba(16, 19, 24, 0.95);
-      font-weight: 700;
-    }
-
-    .stage-table td {
-      color: var(--muted);
-      background: rgba(16, 19, 24, 0.55);
-    }
-
-    .stage-table tr:last-child td {
-      border-bottom: 0;
-    }
-
-    .stage-table code {
-      white-space: nowrap;
-    }
-
-    .mini-kv {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .mini-kv div {
-      border: 1px solid var(--border);
-      background: var(--code);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .mini-kv span {
-      display: block;
-      color: var(--muted-2);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
-    }
-
-    .mini-kv strong {
-      color: var(--text);
-      font-size: 0.98rem;
-    }
-
-    .boundary-table {
-      width: 100%;
-      border-collapse: collapse;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      margin-top: 18px;
-      font-size: 0.95rem;
-    }
-
-    .boundary-table th,
-    .boundary-table td {
-      text-align: left;
-      padding: 14px;
-      border-bottom: 1px solid var(--border-soft);
-      vertical-align: top;
-    }
-
-    .boundary-table th {
-      background: var(--code);
-      color: var(--text);
-    }
-
-    .boundary-table td {
-      color: var(--muted);
-      background: rgba(23, 26, 32, 0.72);
-    }
-
-    .boundary-table tr:last-child td {
-      border-bottom: 0;
-    }
-
-    .callout-title {
-      color: var(--accent);
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    footer {
-      margin-top: 64px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    footer p:last-child {
-      margin-bottom: 0;
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
     }
   </style>
 </head>
 
 <body>
 <main>
+
   <div class="topbar">
-    <a class="portfolio-back" href="https://joshsnz.github.io/Joshnzportfolio/">
+
+    <a class="button primary"
+       href="https://joshsnz.github.io/Joshnzportfolio/">
       ← Back to main portfolio
     </a>
 
-    <nav class="nav" aria-label="Primary navigation">
-      <a href="#summary">Summary</a>
+    <nav aria-label="Primary navigation">
       <a href="#overview">Overview</a>
+      <a href="#cle">Technology</a>
       <a href="#use-cases">Use cases</a>
-      <a href="#why-use">Why Coeus?</a>
-      <a href="#cle">Diagram</a>
-      <a href="#tooling">Tooling</a>
-      <a href="#impact">Impact</a>
-      <a href="#video">Video</a>
-      <a href="#grounding">Grounding</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#private-review">Technical review</a>
+      <a href="#video">Demo</a>
+      <a href="#evals">Evaluation</a>
+      <a href="#docs">Documentation</a>
       <a href="https://github.com/Joshsnz/coeus.ai">GitHub</a>
     </nav>
+
   </div>
 
-  <header class="hero">
-    <div class="hero-layout">
-      <div>
-        <div class="eyebrow">Portfolio / demo release</div>
-        <div class="timeline-pill">Nov 2024 – May 2026 demo release · ongoing refinement</div>
-        <h1>Coeus AI</h1>
+  <header class="hero-layout">
 
-        <p class="hero-focus">
-          Dedicated, model-agnostic desktop workspace for serious LLM use — local context,
-          configurable providers, source-grounded answers, tool workflows, and traceable execution.
-        </p>
+    <div>
 
-        <p class="lead">
-          Coeus was built for situations where a normal web-chat workflow or locked-in assistant
-          is too opaque to inspect, configure, or evaluate. It brings context management,
-          retrieval, provider choice, tools, telemetry, and evidence-aware answers into one native
-          AI workspace.
-        </p>
-
-        <p class="lead">
-          The public demo uses software projects as the proof case because code is easy to ground,
-          inspect, and test. The underlying design is broader: a configurable LLM workbench for
-          code, documents, research, planning, operations, and private project context.
-        </p>
-
-        <div class="hero-callout">
-          <p>
-            <strong>Plain-English benefit:</strong>
-            Coeus makes AI assistance easier to trust. Instead of asking a model to answer from
-            a giant conversation, it treats each request as a structured turn: identify the intent,
-            retrieve relevant context, pack evidence, route tools safely, validate the output,
-            and export telemetry.
-          </p>
-          <p>
-            It is not trying to clone Copilot or Cursor. Coeus explores a different emphasis:
-            transparency, provider choice, local/private context, workflow routing, and evidence
-            you can inspect.
-          </p>
-        </div>
-
-        <div class="hero-value-strip">
-          <div class="hero-value-card">
-            <strong>Choose the model</strong>
-            <span>Designed for configurable providers instead of one fixed hosted assistant.</span>
-          </div>
-
-          <div class="hero-value-card">
-            <strong>Bring local context</strong>
-            <span>Use project files, summaries, retrieval, and state as first-class inputs.</span>
-          </div>
-
-          <div class="hero-value-card">
-            <strong>Inspect the turn</strong>
-            <span>Trace retrieval, packed evidence, tool routes, validation, and exported telemetry.</span>
-          </div>
-        </div>
-
-        <div class="actions">
-          <a class="button primary" href="#why-use">Why Use Coeus?</a>
-          <a class="button" href="#use-cases">See Use Cases</a>
-          <a class="button" href="#cle">See Grounding Diagram</a>
-          <a class="button" href="#tooling">Tooling Runtime</a>
-          <a class="button" href="#video">Watch Demo Video</a>
-          <a class="button" href="https://github.com/Joshsnz/coeus.ai/releases/latest">Download Windows Demo</a>
-          <a class="button" href="#private-review">Technical Review Material</a>
-        </div>
+      <div class="eyebrow">
+        Independent software development · Portfolio demonstration
       </div>
 
-      <figure class="hero-visual">
-        <img
-          src="screenshots/cle_diagram.svg"
-          alt="Context Lattice Engine compiled-turn architecture diagram"
-          onerror="this.closest('figure').style.display='none'">
-        <figcaption>
-          Context Lattice Engine: the core idea behind Coeus — request → contract → retrieval policy → evidence packing → execution/tool routing → validation → trace export.
-        </figcaption>
+      <h1>Coeus AI</h1>
 
-        <div class="hero-metric-grid">
-          <div class="hero-metric">
-            <span>Public demo</span>
-            <strong>Windows GUI</strong>
-          </div>
+      <p class="hero-focus">
+        A model-agnostic desktop workspace for context-aware AI,
+        project understanding and intelligent workflows.
+      </p>
 
-          <div class="hero-metric">
-            <span>Grounding evals</span>
-            <strong>13/13 + 14/14</strong>
-          </div>
+      <p class="lead">
+        Coeus brings configurable language models, local working
+        context and reviewable AI assistance into a dedicated
+        native application.
+      </p>
 
-          <div class="hero-metric">
-            <span>Private scale</span>
-            <strong>144k+ code lines</strong>
-          </div>
+      <p>
+        Developed from November 2024 through the May 2026 public
+        demo milestone, the project explores a more independent
+        and configurable approach to AI-assisted work.
+      </p>
+
+      <div class="card accent">
+
+        <h3>More control over your AI environment</h3>
+
+        <p>
+          Choose compatible model providers, work with relevant
+          project information and review AI-assisted outputs
+          in one workspace.
+        </p>
+
+      </div>
+
+      <div class="actions">
+
+        <a class="button primary" href="#video">
+          Watch demonstration
+        </a>
+
+        <a class="button"
+           href="https://github.com/Joshsnz/coeus.ai/releases/latest">
+          Download Windows demo
+        </a>
+
+        <a class="button" href="#evals">
+          Evaluation results
+        </a>
+
+      </div>
+
+    </div>
+
+    <figure class="accent">
+
+      <img
+        src="screenshots/cle_diagram.svg"
+        alt="Coeus AI conceptual capability overview: context awareness,
+        model flexibility, grounded assistance and workflow support">
+
+      <figcaption>
+        Context Lattice Engine — conceptual capability overview,
+        not an internal architecture specification.
+      </figcaption>
+
+      <div class="metrics">
+
+        <div class="metric">
+          <strong>13/13</strong>
+          <span>Core QA turns</span>
         </div>
-      </figure>
-    </div>
 
-    <div class="notice public-private">
-      <p>
-        <strong>Public release scope:</strong>
-        this is a portfolio/demo package. It presents the product idea, user problem,
-        Context Lattice Engine diagram, technical architecture, demo release, evaluation
-        summaries, screenshots/video guidance, and generated public reports.
-      </p>
-      <p>
-        <strong>Technical review scope:</strong>
-        the full proprietary source code, prompt internals, raw trace bundles, validator internals,
-        provider configuration, local project data, and headless harness are not included in
-        the public repository. A review package can be shared separately with architecture notes,
-        source-tree structure, codebase metrics, selected implementation evidence, screenshots,
-        and evaluation material.
-      </p>
-    </div>
+        <div class="metric">
+          <strong>14/14</strong>
+          <span>Plus QA turns</span>
+        </div>
+
+        <div class="metric">
+          <strong>C++20</strong>
+          <span>Native desktop</span>
+        </div>
+
+        <div class="metric">
+          <strong>144k+</strong>
+          <span>Historical code-line count</span>
+        </div>
+
+      </div>
+
+    </figure>
+
   </header>
 
-  <section id="summary">
-    <h2>Executive summary</h2>
-    <p class="lead">
-      Coeus is best understood as an LLM operating environment: a native workspace that makes
-      AI interactions more structured, inspectable, and adaptable than a single chat window.
-    </p>
-
-    <div class="executive-grid">
-      <article class="executive-card">
-        <span>Problem</span>
-        <strong>LLM work is often opaque</strong>
-        <p>
-          Users paste context into long chats and hope the model uses it correctly, with limited
-          visibility into evidence, routing, tools, or validation.
-        </p>
-      </article>
-
-      <article class="executive-card">
-        <span>Solution</span>
-        <strong>Compile each turn into a traceable workflow</strong>
-        <p>
-          Coeus separates intent, retrieval, packed evidence, tool routing, model execution,
-          validation, and telemetry export.
-        </p>
-      </article>
-
-      <article class="executive-card">
-        <span>Proof</span>
-        <strong>Working Windows demo + grounding evals</strong>
-        <p>
-          The public release demonstrates repository-aware answers, source-grounding reports,
-          a native GUI, and private codebase-scale evidence.
-        </p>
-      </article>
-    </div>
-
-    <div class="reviewer-note">
-      <p>
-        <strong>How to review this project quickly:</strong>
-        start with the Context Lattice Engine diagram, then watch the demo video, then inspect the
-        RepoGrounding reports. Those three pieces show the product idea, the user-facing behaviour,
-        and the evidence that the runtime can answer from project files rather than unsupported memory.
-      </p>
-    </div>
-
-    <div class="proof-path">
-      <div class="proof-step">
-        <strong>1. Product idea</strong>
-        <p>A desktop LLM workspace where context, tools, provider choice, and telemetry are visible.</p>
-      </div>
-
-      <div class="proof-step">
-        <strong>2. Architecture</strong>
-        <p>A compiled-turn runtime separates intent, evidence, retrieval, tools, validation, and export.</p>
-      </div>
-
-      <div class="proof-step">
-        <strong>3. Demonstration</strong>
-        <p>The public Windows demo shows local project connection, repo QA, plan/apply flows, and continuity.</p>
-      </div>
-
-      <div class="proof-step">
-        <strong>4. Evaluation</strong>
-        <p>Headless RepoGrounding reports show source-grounded repository QA and route discipline.</p>
-      </div>
-    </div>
-  </section>
-
   <section id="overview">
+
     <h2>Problem and solution</h2>
 
-    <div class="split">
-      <div class="card">
-        <h3>The user problem</h3>
+    <div class="grid two">
+
+      <article class="card">
+
+        <h3>The challenge</h3>
+
         <p>
-          LLMs are powerful, but many workflows still depend on opaque web chats:
-          long conversations, pasted context, unclear evidence, limited provider control,
-          and little visibility into why a response was produced.
+          Working with language models across complex projects
+          can make relevant context difficult to maintain,
+          answers difficult to verify and model choices
+          difficult to manage.
         </p>
 
         <p>
-          Coding assistants are one example of this problem, but the same pattern appears
-          across many LLM workflows: reviewing documents, understanding project context,
-          planning work, comparing files, running tools, and producing answers that need
-          to be checked.
+          Coeus investigates how a dedicated desktop workspace
+          can make these interactions more useful and inspectable.
         </p>
 
-        <p>
-          Coeus AI was built as a desktop-first LLM workspace: a transparent environment
-          where context, model choice, retrieval, workflow routing, tools, and telemetry are
-          part of the product rather than hidden inside a single chat prompt.
-        </p>
+      </article>
+
+      <article class="card">
+
+        <h3>What I built</h3>
 
         <p>
-          The practical goal is to give users better control over LLM usage: make answers
-          easier to verify, support local/private project workflows, avoid provider lock-in,
-          and keep the assistant adaptable as models and tools change.
+          A native Windows application with a custom graphical
+          interface, configurable model integration, project-aware
+          assistance, tool-assisted workflows and private
+          automated evaluation infrastructure.
         </p>
 
         <div class="tags">
-          <span class="tag strong">Model-agnostic</span>
-          <span class="tag strong">Source-grounded</span>
-          <span class="tag strong">Configurable</span>
-          <span class="tag strong">General LLM workspace</span>
+
           <span class="tag">C++20</span>
           <span class="tag">Skia</span>
           <span class="tag">SDL2</span>
           <span class="tag">OpenGL</span>
-          <span class="tag">Retrieval</span>
-          <span class="tag">Local project context</span>
-          <span class="tag">Tool runtime</span>
-          <span class="tag">Telemetry</span>
-          <span class="tag">Headless evals</span>
+          <span class="tag">LLM APIs</span>
+
         </div>
-      </div>
 
-      <div class="card">
-        <h3>What I built</h3>
-        <ol>
-          <li>A native C++ desktop workspace with a custom Skia/SDL2 UI.</li>
-          <li>A model-agnostic assistant surface for configurable LLM usage.</li>
-          <li>A project-aware context layer that can retrieve current files and evidence.</li>
-          <li>A compiled-turn runtime that separates intent, evidence, workflow routing, validation, and export.</li>
-          <li>Source-grounded repository QA and semantic file-comparison flows as the public proof case.</li>
-          <li>An extensible tool/workflow backbone for commands, file-context tools, plan/apply operations, and deterministic routing.</li>
-          <li>Headless evaluation runs for repeatable grounding and route-discipline tests.</li>
-          <li>Telemetry and trace exports to inspect how a turn was handled.</li>
-        </ol>
-      </div>
+      </article>
+
     </div>
 
-    <div class="story-grid">
-      <article class="story-card">
-        <h3>Better verifiability</h3>
-        <p>
-          Coeus keeps project inventory, retrieved evidence, continuity, and final claims
-          separate so answers can be checked against what was actually packed.
-        </p>
-      </article>
-
-      <article class="story-card">
-        <h3>More control</h3>
-        <p>
-          The design is model/provider agnostic, letting the workspace adapt to different
-          LLM backends, privacy needs, power requirements, and workflow preferences.
-        </p>
-      </article>
-
-      <article class="story-card">
-        <h3>Less web-chat friction</h3>
-        <p>
-          A desktop workspace avoids relying on giant pasted conversations and keeps context
-          closer to the actual working environment.
-        </p>
-      </article>
-    </div>
-  </section>
-
-  <section id="use-cases">
-    <h2>What Coeus is for</h2>
-
-    <p class="lead">
-      Coeus is designed as a general LLM workspace. The current public evaluation uses code
-      because code is easy to ground and test, but the same runtime pattern applies to broader
-      knowledge-work tasks.
-    </p>
-
-    <div class="grid">
-      <article class="card">
-        <h3>Project and codebase understanding</h3>
-        <p>
-          Ask questions about a local project, retrieve relevant files, compare modules,
-          trace logic, and keep answers grounded in source evidence.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Document and knowledge work</h3>
-        <p>
-          Use local context, retrieval, and evidence-aware responses for documents,
-          notes, specifications, research material, and operational knowledge.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Research and planning</h3>
-        <p>
-          Structure complex questions, preserve useful context, compare information,
-          and produce traceable outputs rather than relying on a long unstructured chat.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Workflow and tool execution</h3>
-        <p>
-          Route requests into structured workflows, tools, plans, apply-style operations,
-          and repeatable task flows instead of treating every request as plain chat.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Private or configurable LLM usage</h3>
-        <p>
-          Keep provider choice configurable and separate from the workspace so different
-          models, privacy needs, power levels, and cost profiles can be supported.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Evaluation and auditability</h3>
-        <p>
-          Use telemetry, validation, and headless evaluation runs to understand how an
-          answer was produced and whether grounding requirements were satisfied.
-        </p>
-      </article>
-    </div>
-  </section>
-
-  <section id="why-use">
-    <h2>Why use Coeus instead of a web chatbot or coding assistant?</h2>
-
-    <p class="lead">
-      ChatGPT, Copilot, Cursor, and similar tools are useful products. Coeus explores a
-      different problem: what if the user wants a transparent, configurable LLM workspace
-      where context, tools, evidence, and telemetry are inspectable?
-    </p>
-
-    <div class="comparison-wrap">
-      <table class="comparison-table">
-        <thead>
-          <tr>
-            <th>Common limitation in normal LLM workflows</th>
-            <th>Coeus design direction</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Context can become opaque: the user may not know what files, notes, or history influenced the answer.</td>
-            <td><strong>Evidence-aware turns:</strong> answers are built around retrieved context, packed evidence, and validation signals.</td>
-          </tr>
-          <tr>
-            <td>Provider or product lock-in can limit model choice, privacy posture, pricing, or experimentation.</td>
-            <td><strong>Model-agnostic workspace:</strong> designed around configurable providers and adaptable LLM usage rather than one fixed backend.</td>
-          </tr>
-          <tr>
-            <td>Long web-chat conversations become slow, cluttered, and difficult to audit.</td>
-            <td><strong>Desktop project workflow:</strong> context, tools, and telemetry live closer to the working environment.</td>
-          </tr>
-          <tr>
-            <td>Tool actions and workflow routing may be hidden behind the assistant interface.</td>
-            <td><strong>Extensible tooling backbone:</strong> commands, project operations, file-context tools, plan/apply flows, and tool observations are routed through explicit runtime layers.</td>
-          </tr>
-          <tr>
-            <td>Answers may sound confident even when evidence is missing or weak.</td>
-            <td><strong>Validation and trace export:</strong> Coeus records whether evidence was required, packed, and satisfied for grounded turns.</td>
-          </tr>
-          <tr>
-            <td>Coding-only assistants can be powerful but are often tied to a specific IDE or product surface.</td>
-            <td><strong>Bridgeable workspace idea:</strong> Coeus is structured as a standalone native workspace with editor/tool surfaces that can be integrated around the runtime.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="value-strip">
-      <div class="value-pill">
-        <strong>Use it for control</strong>
-        <span>Choose providers, inspect context, and route workflows explicitly.</span>
-      </div>
-
-      <div class="value-pill">
-        <strong>Use it for evidence</strong>
-        <span>Answer from project files or local context instead of unsupported model memory.</span>
-      </div>
-
-      <div class="value-pill">
-        <strong>Use it for transparency</strong>
-        <span>Trace how a turn moved through retrieval, tools, validation, and export.</span>
-      </div>
-
-      <div class="value-pill">
-        <strong>Use it for serious LLM work</strong>
-        <span>Treat LLM usage as a configurable workspace, not a single chat box.</span>
-      </div>
-    </div>
-
-    <div class="notice">
-      <p>
-        <strong>Positioning:</strong>
-        Coeus is a portfolio/demo release and architecture exploration, not a claim that it
-        broadly replaces mature commercial assistants. Its value is in showing how an AI
-        workspace can be made more configurable, inspectable, source-grounded, and workflow-aware.
-      </p>
-    </div>
   </section>
 
   <section id="cle">
-    <h2>How Coeus keeps answers grounded</h2>
 
-    <p class="lead">
-      The Context Lattice Engine is the core design behind Coeus. In simple terms, it is
-      the layer that decides what a user is asking, what evidence is allowed, what context
-      should be packed, what workflow should run, and what trace proves the result.
-    </p>
+    <h2>Context Lattice Engine</h2>
 
-    <div class="cle-panel">
-      <div class="callout-title">Design principle</div>
-      <p>
-        Coeus does not treat retrieval as the only source of truth. Retrieval is one input
-        into a compiled-turn pipeline. The system separates policy truth, retrieved context,
-        packed prompt context, continuity state, tool/workflow state, and final-answer validation.
+    <div class="card accent">
+
+      <p class="lead">
+        The Context Lattice Engine (CLE) is a proprietary
+        context management subsystem developed to support
+        relevant and consistent AI interactions.
       </p>
 
-      <div class="diagram-wrap">
-        <div class="diagram-header">
-          <div>
-            <h3>Context Lattice Engine diagram</h3>
-            <p>
-              This visual shows the end-to-end path from raw user input to exported trace evidence.
-              The lattice stack represents the context planes that may be admitted into a turn.
-            </p>
-          </div>
+      <div class="grid">
 
-          <div class="diagram-actions">
-            <a class="button primary" href="screenshots/cle_diagram.svg">Open full-size SVG</a>
-          </div>
-        </div>
+        <article class="card">
 
-        <div class="diagram-shell">
-          <img
-            src="screenshots/cle_diagram.svg"
-            alt="Context Lattice Engine compiled-turn architecture diagram"
-            onerror="this.closest('.diagram-shell').innerHTML='<div class=&quot;diagram-fallback&quot;>Diagram unavailable. <a href=&quot;screenshots/cle_diagram.svg&quot;>Open the SVG directly</a>.</div>'">
-        </div>
+          <h3>Context awareness</h3>
 
-        <p class="diagram-note">
-          The diagram is the quickest technical summary of the project: user request → contract → retrieval policy → packed evidence → execution/tool routing → validation → trace export.
-        </p>
+          <p>
+            Work with relevant project information rather than
+            relying solely on general model knowledge.
+          </p>
+
+        </article>
+
+        <article class="card">
+
+          <h3>Grounded assistance</h3>
+
+          <p>
+            Support answers that can be reviewed against
+            available source information.
+          </p>
+
+        </article>
+
+        <article class="card">
+
+          <h3>Continuity</h3>
+
+          <p>
+            Maintain useful working context across related
+            interactions.
+          </p>
+
+        </article>
+
       </div>
 
-      <div class="pipeline-map" aria-label="Compiled turn pipeline">
-        <div class="pipeline-card">
-          <div class="pipeline-num">1</div>
-          <h3>Intent / contract</h3>
-          <p>What kind of answer is allowed, and what must be proven?</p>
-        </div>
-
-        <div class="pipeline-card">
-          <div class="pipeline-num">2</div>
-          <h3>Retrieval policy</h3>
-          <p>Which source, summary, memory, or tool planes may enter?</p>
-        </div>
-
-        <div class="pipeline-card">
-          <div class="pipeline-num">3</div>
-          <h3>Lattice packing</h3>
-          <p>Which admitted planes actually fit into the prompt budget?</p>
-        </div>
-
-        <div class="pipeline-card">
-          <div class="pipeline-num">4</div>
-          <h3>Execution</h3>
-          <p>Was the turn served deterministically, through a tool route, or through a model request?</p>
-        </div>
-
-        <div class="pipeline-card">
-          <div class="pipeline-num">5</div>
-          <h3>Validation</h3>
-          <p>Did the final answer satisfy the evidence and output contract?</p>
-        </div>
-
-        <div class="pipeline-card">
-          <div class="pipeline-num">6</div>
-          <h3>Export</h3>
-          <p>What trace bundle proves how the turn was handled?</p>
-        </div>
-      </div>
-
-      <div class="truth-grid">
-        <article class="truth-card">
-          <div class="truth-line"></div>
-          <h3>Policy truth</h3>
-          <p>The compiled contract: answer kind, output mode, evidence requirements, and route constraints.</p>
-        </article>
-
-        <article class="truth-card">
-          <div class="truth-line blue"></div>
-          <h3>Retrieval truth</h3>
-          <p>The files, chunks, and search results actually found from the current context surface.</p>
-        </article>
-
-        <article class="truth-card">
-          <div class="truth-line violet"></div>
-          <h3>Packed prompt truth</h3>
-          <p>The exact context planes that actually entered the model request after budgeting.</p>
-        </article>
-
-        <article class="truth-card">
-          <div class="truth-line cyan"></div>
-          <h3>Continuity truth</h3>
-          <p>Conversation and workflow state. Useful for routing, but not proof unless admitted as evidence.</p>
-        </article>
-
-        <article class="truth-card">
-          <div class="truth-line warning"></div>
-          <h3>Claim truth</h3>
-          <p>The final answer must match the compiled contract and available evidence.</p>
-        </article>
-      </div>
-    </div>
-
-    <div class="notice">
-      <p>
-        <strong>Implementation boundary:</strong>
-        this page describes the architecture and behaviour at a portfolio level. Exact algorithms,
-        trace schemas, validator internals, prompts, complete implementation files, and the full
-        proprietary source code are not included in the public package.
+      <p style="margin-top: 18px">
+        Internal algorithms, decision mechanisms and
+        implementation specifications remain private.
       </p>
+
     </div>
+
   </section>
 
-  <section id="tooling">
-    <h2>Extensible tool and workflow runtime</h2>
+  <section id="use-cases">
+
+    <h2>Capabilities and applications</h2>
 
     <p class="lead">
-      Coeus is not just retrieval plus a chat box. A major part of the engineering work is the
-      tooling backbone: the runtime surfaces that let the assistant route commands, use project
-      context, execute workflow-style operations, and record what happened.
+      The public demonstration focuses on software projects.
+      Broader knowledge-work applications are design interests,
+      not independently validated product capabilities.
     </p>
 
-    <div class="tool-flow">
-      <div class="tool-step">
-        <strong>Command and intent routing:</strong>
-        user requests are classified into the right kind of turn before execution, so normal
-        answers, project questions, file-context actions, and workflow operations can be handled differently.
-      </div>
+    <div class="grid">
 
-      <div class="tool-step">
-        <strong>File-context tools:</strong>
-        the runtime can operate around project files, retrieved chunks, file summaries, project inventory,
-        and explicit source evidence instead of relying only on model memory.
-      </div>
+      <article class="card">
 
-      <div class="tool-step">
-        <strong>Plan/apply-style workflows:</strong>
-        workflow surfaces support structured planning and controlled apply-style operations rather
-        than treating every request as a free-form model response.
-      </div>
+        <h3>Project understanding</h3>
 
-      <div class="tool-step">
-        <strong>Tool observations and non-transcript operations:</strong>
-        tool results and runtime observations can be handled as structured state, giving the system
-        a cleaner separation between what happened internally and what should be shown to the user.
-      </div>
-
-      <div class="tool-step">
-        <strong>Telemetry and validation:</strong>
-        tool routes, packed context, evidence status, validation signals, and trace exports make it
-        possible to inspect how a turn was handled after the fact.
-      </div>
-    </div>
-  </section>
-
-  <section id="impact">
-    <h2>Impact metrics</h2>
-
-    <p class="lead">
-      Coeus AI is a substantial native AI tooling project, with measurable evaluation outputs,
-      public demo material, and private technical-review evidence available on request.
-    </p>
-
-    <div class="impact-grid">
-      <div class="impact-card">
-        <span>Project timeline</span>
-        <strong>Nov 2024 – May 2026</strong>
         <p>
-          Built from initial prototype work through a packaged public demo release, with
-          ongoing refinement around grounding, routing, tooling, and evaluation.
+          Ask questions about project files, compare components
+          and explore software behaviour.
         </p>
-      </div>
 
-      <div class="impact-card">
-        <span>Runtime architecture</span>
-        <strong>Compiled-turn runtime</strong>
-        <p>
-          Built a runtime that routes each turn through canonical state, retrieval,
-          context packing, tool/workflow routing, validation, telemetry, and export.
-        </p>
-      </div>
+      </article>
 
-      <div class="impact-card">
-        <span>Tooling backbone</span>
-        <strong>Extensible tool runtime</strong>
-        <p>
-          Engineered command handling, project operations, file-context tools, planning/apply-style
-          flows, tool observations, and deterministic workflow routing.
-        </p>
-      </div>
+      <article class="card">
 
-      <div class="impact-card">
-        <span>RepoGrounding Core</span>
-        <strong>13 / 13 QA turns</strong>
-        <p>
-          Public Core report shows all repository QA turns passing, with context retention,
-          artifact suppression, and diff-route discipline also clean.
-        </p>
-      </div>
+        <h3>Model flexibility</h3>
 
-      <div class="impact-card">
-        <span>RepoGrounding Plus</span>
-        <strong>14 / 14 QA turns</strong>
         <p>
-          Harder Plus report covers source-order tracing, exact-symbol questions,
-          negative grounding, follow-up continuity, and route discipline.
+          Configure compatible language model providers
+          within a dedicated workspace.
         </p>
-      </div>
 
-      <div class="impact-card">
-        <span>Controlled retrieval run</span>
-        <strong>3 / 3 passed</strong>
-        <p>
-          Passed targeted constants lookup, cross-file health usage tracing, and ordered
-          startup-flow explanation on a small Python adventure-game fixture.
-        </p>
-      </div>
+      </article>
 
-      <div class="impact-card">
-        <span>Private codebase scale</span>
-        <strong>144k+ code lines</strong>
-        <p>
-          Clean private source scan reports 364 analyzed files and 144,110 code lines
-          after excluding generated/vendor/build noise.
-        </p>
-      </div>
+      <article class="card">
 
-      <div class="impact-card">
-        <span>Visible C++ build surface</span>
-        <strong>173 translation units</strong>
+        <h3>Intelligent workflows</h3>
+
         <p>
-          The shown GUI build list includes 173 C++ translation units, reflecting a
-          substantial native application rather than a thin web wrapper.
+          Explore planning and controlled apply-style
+          operations demonstrated in the prototype.
         </p>
-      </div>
+
+      </article>
+
+      <article class="card">
+
+        <h3>Conversation continuity</h3>
+
+        <p>
+          Continue related project questions without
+          repeatedly restating the entire task.
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <h3>Reviewable assistance</h3>
+
+        <p>
+          Inspect relevant source information and assess
+          the usefulness of responses.
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <h3>Broader knowledge work</h3>
+
+        <p>
+          Potential applications include document review,
+          research and planning; these are broader
+          design directions.
+        </p>
+
+      </article>
+
     </div>
 
-    <div class="notice">
-      <p>
-        <strong>Metric boundary:</strong>
-        the public metrics on this page are based on visible portfolio material,
-        controlled fixture evaluations, generated RepoGrounding reports, build-output evidence,
-        and clean private codebase metrics. Baseline claims against third-party tools or models
-        are not promoted publicly unless backed by a reproducible comparison report.
-      </p>
-    </div>
   </section>
 
   <section id="video">
-    <h2>Demo video</h2>
 
-    <div class="video-card">
-      <h3>Coeus AI walkthrough</h3>
+    <h2>Application demonstration</h2>
+
+    <div class="card accent">
+
       <p>
-        This demo shows Coeus as a native project-aware AI workspace: normal chat,
-        profile/context controls, local project connection, plan/apply file creation,
-        source-aware repository QA, retrieval, controlled edits, recent-change continuity,
-        and evaluation evidence.
+        The walkthrough presents the native desktop interface,
+        project-aware questions and selected workflow capabilities.
       </p>
 
-      <div class="video-frame">
+      <div class="video">
+
         <iframe
-          src="https://www.youtube.com/embed/VPkCl34OTr4"
-          title="Coeus AI demo video"
+          src="https://www.youtube-nocookie.com/embed/VPkCl34OTr4"
+          title="Coeus AI demonstration"
           loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allow="accelerometer; autoplay; clipboard-write;
+          encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen>
         </iframe>
-      </div>
 
-      <p class="video-caption">
-        The walkthrough demonstrates the public demo workflow and the project-aware assistant behaviour.
-      </p>
+      </div>
 
       <div class="actions">
-        <a class="button primary" href="https://www.youtube.com/watch?v=VPkCl34OTr4" target="_blank" rel="noopener noreferrer">
+
+        <a class="button"
+           href="https://www.youtube.com/watch?v=VPkCl34OTr4">
           Open on YouTube
         </a>
-        <a class="button" href="https://github.com/Joshsnz/coeus.ai/releases/latest">
-          Download demo release
+
+        <a class="button"
+           href="https://github.com/Joshsnz/coeus.ai/releases/latest">
+          Download demo
         </a>
-      </div>
-    </div>
-  </section>
 
-  <section id="grounding">
-    <h2>Grounding evidence from headless evaluation</h2>
-
-    <p class="lead">
-      The public grounding evidence below comes from a controlled small Python adventure-game
-      fixture, not from exposing the private Coeus source tree. This fixture is useful because it
-      gives the evaluator a known codebase where repository answers can be checked for source
-      grounding, retrieval coverage, file responsibility, follow-up continuity, and hallucination
-      resistance.
-    </p>
-
-    <p class="lead">
-      The codebase fixture is the proof case because code is easy to test precisely. The same
-      compiled-turn pattern is intended for broader LLM work where context, evidence, tools,
-      and traceability matter.
-    </p>
-
-    <div class="grounding-grid">
-      <div class="grounding-card">
-        <span>Evaluation fixture</span>
-        <strong>Small Python adventure game</strong>
-        <p>Seven-file toy repository used to test source-grounded project understanding.</p>
       </div>
 
-      <div class="grounding-card">
-        <span>Structured retrieval suite</span>
-        <strong>3 / 3 passed</strong>
-        <p>Targeted file lookup, cross-file usage tracing, and ordered startup-flow explanation.</p>
-      </div>
-
-      <div class="grounding-card">
-        <span>Continuity suite</span>
-        <strong>2 / 2 passed</strong>
-        <p>Follow-up context, project architecture review, file comparison, and targeted repo answers.</p>
-      </div>
-
-      <div class="grounding-card">
-        <span>Source evidence discipline</span>
-        <strong>Required + satisfied</strong>
-        <p>Repo-aware answer turns recorded source evidence as packed, required, and satisfied.</p>
-      </div>
-
-      <div class="grounding-card">
-        <span>Evaluation surface</span>
-        <strong>Headless</strong>
-        <p>The same runtime concepts can be exercised without the GUI for repeatable evaluation.</p>
-      </div>
     </div>
 
-    <table class="grounding-table">
-      <thead>
-        <tr>
-          <th>Scenario</th>
-          <th>Question tested</th>
-          <th>Observed result</th>
-          <th>Grounding evidence</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><code>config constants</code></td>
-          <td>List constants defined in <code>config.py</code>.</td>
-          <td>
-            Correctly returned <code>STARTING_HEALTH = 100</code>,
-            <code>MAP_WIDTH = 5</code>, and <code>MAP_HEIGHT = 5</code>.
-          </td>
-          <td>
-            <span class="result-pill">passed</span><br>
-            Focused retrieval on <code>config.py</code>; source evidence required and satisfied.
-          </td>
-        </tr>
-
-        <tr>
-          <td><code>player health usage</code></td>
-          <td>Trace where player health is used across the project.</td>
-          <td>
-            Identified usage through <code>player.py</code>, <code>game.py</code>,
-            and <code>config.py</code>.
-          </td>
-          <td>
-            <span class="result-pill">passed</span><br>
-            Cross-file source trace with packed source evidence across the current fixture.
-          </td>
-        </tr>
-
-        <tr>
-          <td><code>startup flow</code></td>
-          <td>Explain how the program starts and reaches the game loop.</td>
-          <td>
-            Explained the flow from <code>main.py</code> into game construction,
-            initialization, loop execution, input handling, turn processing, and exit conditions.
-          </td>
-          <td>
-            <span class="result-pill">passed</span><br>
-            Ordered source-flow trace with source evidence required, packed, and satisfied.
-          </td>
-        </tr>
-
-        <tr>
-          <td><code>file follow-up</code></td>
-          <td>Ask what <code>game.py</code> does, then ask how that connects to the rest of the program.</td>
-          <td>
-            Maintained project context and expanded from a targeted <code>game.py</code>
-            explanation to the broader relationship between <code>main.py</code>,
-            <code>game.py</code>, <code>player.py</code>, <code>world.py</code>, and <code>utils.py</code>.
-          </td>
-          <td>
-            <span class="result-pill">passed</span><br>
-            Follow-up turn reused conversation context while retrieving broader project evidence.
-          </td>
-        </tr>
-
-        <tr>
-          <td><code>architecture overview</code></td>
-          <td>Describe the architecture of the adventure game project.</td>
-          <td>
-            Produced a module-level architecture summary covering entry point, game controller,
-            player state, world/map management, items, utilities, and configuration.
-          </td>
-          <td>
-            <span class="result-pill">passed</span><br>
-            Packed evidence from all seven fixture files and generated a source-grounded project overview.
-          </td>
-        </tr>
-
-        <tr>
-          <td><code>file comparison</code></td>
-          <td>Compare <code>main.py</code> and <code>game.py</code>.</td>
-          <td>
-            Correctly separated <code>main.py</code> as the launcher/entry point from
-            <code>game.py</code> as the core gameplay controller.
-          </td>
-          <td>
-            <span class="result-pill">passed</span><br>
-            Focused compare-pair retrieval packed both target files as source evidence.
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="notice">
-      <p>
-        <strong>Interpretation:</strong>
-        these are controlled repository-grounding and continuity tests against a small Python
-        adventure-game project. They are not broad benchmark claims and they are not a substitute
-        for reviewing the private Coeus source. They demonstrate that Coeus can run repeatable
-        headless scenarios, retrieve current project files, pack source evidence, answer from those
-        files, preserve useful follow-up context, and record validation signals for source-grounded turns.
-      </p>
-      <p>
-        <strong>Internal hard-mode testing:</strong>
-        stricter experimental retrieval suites are also used privately to expose formatting,
-        evidence-shape, and source-status issues before promoting results publicly.
-      </p>
-    </div>
-  </section>
-
-  <section id="architecture">
-    <h2>Architecture summary</h2>
-
-    <p class="lead">
-      Coeus AI is structured as a native desktop LLM workspace with a modular runtime core.
-      The architecture separates the GUI, compiled turn state, local context, retrieval,
-      tools/workflows, provider integration, validation, telemetry, and headless evaluation.
-    </p>
-
-    <div class="grid">
-      <article class="card">
-        <h3>Native GUI layer</h3>
-        <p>
-          Custom C++ desktop interface using Skia for rendering and SDL2/OpenGL for windowing,
-          with conversation, context, settings, tool, evidence, and diagnostic surfaces.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Headless evaluation surface</h3>
-        <p>
-          A separate headless runtime supports automation and grounding evals without
-          requiring the GUI, while still exercising the same core runtime concepts.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Compiled-turn runtime</h3>
-        <p>
-          User input is normalized into canonical turn state before retrieval, prompt assembly,
-          tool routing, validation, and telemetry consume it.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Local context and retrieval</h3>
-        <p>
-          Maintains project inventory, file context, searchable source records, summaries,
-          memory/snapshot support, BM25/vector/hybrid retrieval, and evidence surfaces.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Workflow and tool layer</h3>
-        <p>
-          Supports command handling, project operations, file-context tools, planning/apply-style
-          flows, local/remote tool execution, tool observations, and deterministic workflow routing.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Validation and telemetry</h3>
-        <p>
-          Structured markers, traces, run bundles, answer post-processing, and validation rules
-          support debugging, route analysis, artifact suppression, and evaluation reporting.
-        </p>
-      </article>
-    </div>
-
-    <div class="actions">
-      <a class="button primary" href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/ARCHITECTURE.md">Read full architecture on GitHub</a>
-      <a class="button" href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/PORTFOLIO_CASE_STUDY.md">Read case study</a>
-    </div>
-  </section>
-
-  <section id="compiled-examples">
-    <h2>Compiled-turn examples from evaluation traces</h2>
-
-    <p class="lead">
-      These examples summarize representative headless evaluation turns from the small Python
-      adventure-game fixture. They show how different questions produce different contracts,
-      retrieval choices, packed planes, and validation results.
-    </p>
-
-    <div class="compiled-example">
-      <article class="example-card">
-        <h3>Example 1 — Targeted file question</h3>
-
-        <div class="example-question">
-          using only the current project files, list the module-level constants defined in <code>config.py</code>
-        </div>
-
-        <table class="stage-table">
-          <thead>
-            <tr>
-              <th>Compiled stage</th>
-              <th>Explanation</th>
-              <th>Trace-derived signal</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Intent / contract</td>
-              <td>Compiled as a source-grounded file question.</td>
-              <td><code>ArchitectureOverview</code></td>
-            </tr>
-            <tr>
-              <td>Retrieval policy</td>
-              <td>Focused on the named project file instead of scanning broadly.</td>
-              <td><code>focused_hybrid</code>, target <code>config.py</code></td>
-            </tr>
-            <tr>
-              <td>Lattice packing</td>
-              <td>Admitted source evidence and compact supporting context.</td>
-              <td>1 source file visible</td>
-            </tr>
-            <tr>
-              <td>Execution</td>
-              <td>Model answered from the packed source context.</td>
-              <td>not served as deterministic command</td>
-            </tr>
-            <tr>
-              <td>Validation</td>
-              <td>Source-evidence requirement was present and satisfied.</td>
-              <td><code>requires_source_evidence=1</code></td>
-            </tr>
-            <tr>
-              <td>Export</td>
-              <td>Turn bundle was written for audit and eval review.</td>
-              <td><code>.cle_traces/turns/...epoch3.json</code></td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="mini-kv">
-          <div>
-            <span>Answer result</span>
-            <strong>Constants listed from <code>config.py</code></strong>
-          </div>
-          <div>
-            <span>Scope</span>
-            <strong>Local / targeted</strong>
-          </div>
-          <div>
-            <span>Engineering takeaway</span>
-            <strong>Targeted retrieval, not generic chat</strong>
-          </div>
-        </div>
-      </article>
-
-      <article class="example-card">
-        <h3>Example 2 — Project-wide usage trace</h3>
-
-        <div class="example-question">
-          using only the current project files, where is player health used across the project?
-        </div>
-
-        <table class="stage-table">
-          <thead>
-            <tr>
-              <th>Compiled stage</th>
-              <th>Explanation</th>
-              <th>Trace-derived signal</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Intent / contract</td>
-              <td>Compiled as a source usage trace across the repository.</td>
-              <td><code>SourceUsageTrace</code></td>
-            </tr>
-            <tr>
-              <td>Retrieval policy</td>
-              <td>Broadened from a single target to cross-project source evidence.</td>
-              <td><code>hybrid</code>, source-led recall widened</td>
-            </tr>
-            <tr>
-              <td>Lattice packing</td>
-              <td>Packed proof-bearing source evidence and suppressed support-only summary context.</td>
-              <td>7 source files visible, 5 scan-evidence chunks</td>
-            </tr>
-            <tr>
-              <td>Execution</td>
-              <td>Model answered from current project evidence.</td>
-              <td>repository answer turn</td>
-            </tr>
-            <tr>
-              <td>Validation</td>
-              <td>Final answer satisfied the source-trace evidence contract.</td>
-              <td><code>source_evidence_satisfied=1</code></td>
-            </tr>
-            <tr>
-              <td>Export</td>
-              <td>Trace bundle recorded the policy, packed planes, evidence files, and validation result.</td>
-              <td>turn bundle + manifest written</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="mini-kv">
-          <div>
-            <span>Answer result</span>
-            <strong>Usage explained across relevant files</strong>
-          </div>
-          <div>
-            <span>Scope</span>
-            <strong>Global project scope</strong>
-          </div>
-          <div>
-            <span>Engineering takeaway</span>
-            <strong>Different question, different compiled contract</strong>
-          </div>
-        </div>
-      </article>
-
-      <article class="example-card">
-        <h3>Example 3 — Ordered startup-flow trace</h3>
-
-        <div class="example-question">
-          only using the current project files, explain how the program starts and reaches the game loop
-        </div>
-
-        <table class="stage-table">
-          <thead>
-            <tr>
-              <th>Compiled stage</th>
-              <th>Explanation</th>
-              <th>Trace-derived signal</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Intent / contract</td>
-              <td>Compiled as an ordered source-flow explanation.</td>
-              <td><code>SourceOrderTrace</code></td>
-            </tr>
-            <tr>
-              <td>Retrieval policy</td>
-              <td>Used implementation-strict, source-only posture for runtime flow.</td>
-              <td><code>implementation_strict</code></td>
-            </tr>
-            <tr>
-              <td>Lattice packing</td>
-              <td>Packed source evidence across the project and omitted unsupported primer context.</td>
-              <td>7 source files visible, 2 scan-evidence chunks</td>
-            </tr>
-            <tr>
-              <td>Execution</td>
-              <td>Model produced a step-by-step explanation from source evidence.</td>
-              <td>model request with lattice trace attached</td>
-            </tr>
-            <tr>
-              <td>Validation</td>
-              <td>Validator confirmed the answer met the source-evidence contract.</td>
-              <td><code>requires_source_evidence=1</code></td>
-            </tr>
-            <tr>
-              <td>Export</td>
-              <td>Trace export preserved enough detail for repeatable eval review.</td>
-              <td>turn artifact and final output reference</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="mini-kv">
-          <div>
-            <span>Answer result</span>
-            <strong>Startup path explained from entry point to loop</strong>
-          </div>
-          <div>
-            <span>Scope</span>
-            <strong>Global project scope</strong>
-          </div>
-          <div>
-            <span>Engineering takeaway</span>
-            <strong>Ordered reasoning over source, not loose summarization</strong>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <div class="notice">
-      <p>
-        <strong>Implementation boundary:</strong>
-        raw trace payloads, marker schemas, internal prompt text, full source excerpts,
-        validator internals, eval harness code, and proprietary implementation details are
-        not included in the public repository.
-      </p>
-    </div>
-  </section>
-
-  <section id="features">
-    <h2>Key features</h2>
-
-    <div class="grid">
-      <article class="card">
-        <h3>Native desktop GUI</h3>
-        <p>
-          Custom Windows desktop application built with C++20, Skia rendering, and
-          SDL2/OpenGL windowing.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Model-agnostic LLM workspace</h3>
-        <p>
-          Designed around configurable providers and adaptable LLM usage rather than
-          locking the workspace to one model or one hosted chat surface.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Retrieval and context assembly</h3>
-        <p>
-          Retrieves relevant files, chunks, or local context and assembles evidence for
-          grounded answers.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Repository QA proof case</h3>
-        <p>
-          Demonstrates architecture questions, source-flow tracing, file responsibility
-          explanations, semantic comparisons, and absent-feature analysis.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Workflow and tool layer</h3>
-        <p>
-          Runtime concepts for command handling, project operations, planning/apply-style
-          flows, task orchestration, and tool routing.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Telemetry and diagnostics</h3>
-        <p>
-          Structured markers and traces support debugging, route analysis, context-packing
-          inspection, artifact suppression checks, and headless evaluation.
-        </p>
-      </article>
-    </div>
-  </section>
-
-  <section id="private-review">
-    <h2>Technical review package</h2>
-
-    <p class="lead">
-      The public repository is intentionally a demo and documentation package. A separate
-      technical review package can be shared on request without handing over the full
-      proprietary source code.
-    </p>
-
-    <div class="split">
-      <div class="card">
-        <h3>Clean application-code scan</h3>
-        <p>
-          A local <code>scc</code> scan of the private source tree, excluding generated
-          parser code, static assets, build output, vendor folders, and environment files,
-          reports a substantial native C/C++ application codebase.
-        </p>
-
-        <div class="stat-grid">
-          <div class="stat">
-            <div class="stat-label">Files analyzed</div>
-            <div class="stat-value">364</div>
-          </div>
-
-          <div class="stat">
-            <div class="stat-label">Total lines</div>
-            <div class="stat-value">181,781</div>
-          </div>
-
-          <div class="stat">
-            <div class="stat-label">Code lines</div>
-            <div class="stat-value">144,110</div>
-          </div>
-
-          <div class="stat">
-            <div class="stat-label">Reported complexity</div>
-            <div class="stat-value">36,717</div>
-          </div>
-
-          <div class="stat">
-            <div class="stat-label">Visible C++ build units</div>
-            <div class="stat-value">173</div>
-          </div>
-        </div>
-
-        <p>
-          These figures are used as codebase-scale evidence, not as a quality score. The
-          raw tooling also outputs COCOMO-style effort estimates, but those are heuristic
-          model estimates and are kept in the private metrics evidence rather than promoted
-          as actual project cost.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>What is available for review</h3>
-        <ul>
-          <li>Clean <code>scc</code> summary and by-file metrics.</li>
-          <li>Visible C++ build-unit evidence from the GUI build output.</li>
-          <li>Source-tree structure and subsystem map.</li>
-          <li>Architecture notes mapping major files and folders to subsystems.</li>
-          <li>Technical study notes covering the turn compiler, retrieval, summaries, tools, contracts, telemetry, and headless runtime.</li>
-          <li>RepoGrounding eval reports and supporting summaries.</li>
-          <li>Selected screenshots of GUI, telemetry, and evaluation surfaces.</li>
-          <li>Selected implementation excerpts or screenshots where appropriate, without disclosing the full source code.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="grid two" style="margin-top: 18px;">
-      <article class="card">
-        <h3>Software architecture evidence</h3>
-        <p>
-          The review material can show the source-tree structure, subsystem boundaries,
-          codebase metrics, architecture notes, evaluation outputs, and selected implementation
-          evidence. This is intended to demonstrate the engineering work without exposing the
-          complete proprietary runtime.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Review boundary</h3>
-        <p>
-          The full proprietary source code, prompts, raw trace schema, validator internals,
-          provider configuration, local traces, generated caches, build outputs, local project data,
-          environment files, and generated parser/static asset noise are excluded from the public
-          repository and are not part of the default review package.
-        </p>
-      </article>
-    </div>
   </section>
 
   <section id="evals">
-    <h2>RepoGrounding evaluation reports</h2>
+
+    <h2>Evaluation evidence</h2>
 
     <p class="lead">
-      The included RepoGrounding reports were generated from a headless evaluation harness.
-      They are codebase-context benchmarks, not SWE-bench-style autonomous issue-repair tests.
+      Internally conducted RepoGrounding evaluations use a
+      small controlled software-project fixture to investigate
+      source-grounded answers, project understanding and
+      follow-up continuity.
     </p>
 
-    <div class="grid two">
-      <article class="card">
-        <h3>RepoGrounding Core</h3>
-        <p>
-          Focused benchmark for repository bootstrap, source-grounded QA, runtime
-          tracing, semantic comparison, negative grounding, multi-turn continuity,
-          route discipline, and artifact suppression.
-        </p>
+    <div class="table-wrap">
 
-        <div class="metric">Stable scenarios:      12 / 12
-Repository QA turns:   13 / 13
-Context retention:     13 / 13
-Artifact suppression:  13 / 13 clean
-Diff-route discipline: 13 / 13 clean</div>
+      <table>
 
-        <div class="scorecard-wrap">
-          <img src="evals/repo_grounding_core/scorecard.svg"
-               alt="RepoGrounding Core scorecard"
-               onerror="this.closest('.scorecard-wrap').style.display='none'">
-        </div>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Core</th>
+            <th>Plus</th>
+          </tr>
+        </thead>
 
-        <div class="actions">
-          <a class="button primary" href="evals/repo_grounding_core/">Open Core Report</a>
-          <a class="button" href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/evals/repo_grounding_core/README.md">Core Summary</a>
-        </div>
-      </article>
+        <tbody>
 
-      <article class="card">
-        <h3>RepoGrounding Plus</h3>
-        <p>
-          Harder benchmark covering source-order tracing, exact-symbol questions,
-          negative-grounding distractors, multi-turn continuity, semantic-to-diff
-          routing discipline, and artifact suppression under pressure.
-        </p>
+          <tr>
+            <td>Controlled scenarios</td>
+            <td>12/12</td>
+            <td>12/12</td>
+          </tr>
 
-        <div class="metric">Stable scenarios:      12 / 12
-Repository QA turns:   14 / 14
-Context retention:     14 / 14
-Artifact suppression:  14 / 14 clean
-Diff-route discipline: 14 / 14 clean</div>
+          <tr>
+            <td>Repository QA turns</td>
+            <td>13/13</td>
+            <td>14/14</td>
+          </tr>
 
-        <div class="scorecard-wrap">
-          <img src="evals/repo_grounding_plus/scorecard.svg"
-               alt="RepoGrounding Plus scorecard"
-               onerror="this.closest('.scorecard-wrap').style.display='none'">
-        </div>
+          <tr>
+            <td>Context retention</td>
+            <td>13/13</td>
+            <td>14/14</td>
+          </tr>
 
-        <div class="actions">
-          <a class="button primary" href="evals/repo_grounding_plus/">Open Plus Report</a>
-          <a class="button" href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/evals/repo_grounding_plus/README.md">Plus Summary</a>
-        </div>
-      </article>
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="actions">
+
+      <a class="button primary"
+         href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/evals/repo_grounding_core/portfolio_report.md">
+        Core summary
+      </a>
+
+      <a class="button"
+         href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/evals/repo_grounding_plus/portfolio_report.md">
+        Plus summary
+      </a>
+
     </div>
 
     <div class="notice">
+
       <p>
-        <strong>What the reports show:</strong>
-        repository-context bootstrap, source-grounded answers, negative grounding,
-        semantic comparison, follow-up continuity, route retention, diff-route discipline,
-        and internal artifact suppression.
+        These selected prototype results do not establish
+        general-purpose reliability, autonomous software
+        repair performance, superiority to other products
+        or production readiness.
       </p>
-      <p>
-        <strong>What they do not claim:</strong>
-        full autonomous software repair, SWE-bench performance, production deployment
-        readiness, pull-request quality, or broad benchmark generalization.
-      </p>
+
     </div>
+
   </section>
 
-  <section id="public-private">
-    <h2>Public and review material</h2>
+  <section id="grounding">
 
-    <p class="lead">
-      The public release shows the architecture, behaviour, demo release, and evaluation outcomes.
-      A separate technical review package can provide architecture evidence, source-tree structure,
-      metrics, selected implementation evidence, and evaluation material. The full proprietary
-      source code remains private.
+    <h2>Representative evaluation tasks</h2>
+
+    <div class="grid">
+
+      <article class="card">
+
+        <h3>Targeted source questions</h3>
+
+        <p>
+          Identify information defined in a particular
+          project file.
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <h3>Cross-file understanding</h3>
+
+        <p>
+          Explain how functionality relates across
+          project components.
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <h3>Absent functionality</h3>
+
+        <p>
+          Recognise when a requested feature is not
+          implemented in the test project.
+        </p>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <section id="impact">
+
+    <h2>Engineering evidence</h2>
+
+    <div class="grid">
+
+      <article class="card">
+
+        <h3>Native application</h3>
+
+        <p>
+          Custom C++20 desktop engineering using Skia,
+          SDL2 and OpenGL.
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <h3>Independent development</h3>
+
+        <p>
+          From initial prototype to packaged Windows
+          demonstration and supporting documentation.
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <h3>Codebase scale</h3>
+
+        <p>
+          A historical private source scan reported
+          144,110 code lines across 364 files, excluding
+          generated and vendor material. Size is not a
+          quality or performance measure.
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <h3>Systematic evaluation</h3>
+
+        <p>
+          Private automated testing and diagnostics
+          support investigation of application behaviour.
+        </p>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <section id="architecture">
+
+    <h2>Technology overview</h2>
+
+    <p>
+      Coeus combines native desktop engineering,
+      language model integration, proprietary context
+      management and intelligent workflow capabilities.
     </p>
 
-    <table class="boundary-table">
-      <thead>
-        <tr>
-          <th>Included in the public demo package</th>
-          <th>Reserved / not included publicly</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>High-level architecture and subsystem map.</td>
-          <td>Full proprietary source code and complete implementation files.</td>
-        </tr>
-        <tr>
-          <td>Compiled-turn concept and Context Lattice Engine framing.</td>
-          <td>Exact prompts, validator rules, marker schema, and policy internals.</td>
-        </tr>
-        <tr>
-          <td>Representative examples from small evaluation fixtures.</td>
-          <td>Raw headless logs, raw trace bundles, and full eval harness code.</td>
-        </tr>
-        <tr>
-          <td>Evaluation scorecards, summary metrics, and benchmark scope.</td>
-          <td>Internal debugging traces, generated caches, and private datasets.</td>
-        </tr>
-        <tr>
-          <td>Demo binary, screenshots, video walkthrough, and docs.</td>
-          <td>Secrets, provider config, API keys, environment files, and local project data.</td>
-        </tr>
-        <tr>
-          <td>Codebase-scale metrics, source-tree structure, and selected implementation evidence.</td>
-          <td>Anything that would allow direct reproduction of the proprietary runtime.</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+    <div class="actions">
 
-  <section id="docs">
-    <h2>Documentation hub</h2>
+      <a class="button"
+         href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/ARCHITECTURE.md">
+        Technology overview
+      </a>
 
-    <p class="lead">
-      The most important material is summarized directly on this page. The collapsible
-      sections below give a readable table of contents without requiring visitors to crawl
-      through repository files.
-    </p>
+      <a class="button"
+         href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/PORTFOLIO_CASE_STUDY.md">
+        Portfolio case study
+      </a>
 
-    <div class="doc-accordion">
-      <details class="doc-section" open>
-        <summary>Portfolio case study</summary>
-        <div class="doc-content">
-          <p>
-            Explains the problem, design goal, technical challenge, solution, evaluation
-            evidence, and engineering skills demonstrated by Coeus AI.
-          </p>
-          <a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/PORTFOLIO_CASE_STUDY.md">
-            Open full case study on GitHub →
-          </a>
-        </div>
-      </details>
-
-      <details class="doc-section">
-        <summary>Architecture overview</summary>
-        <div class="doc-content">
-          <p>
-            Summarizes the native GUI, application state, agent runtime, compiled-turn
-            pipeline, project context, retrieval, tools, telemetry, and headless eval runtime.
-          </p>
-          <a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/ARCHITECTURE.md">
-            Open full architecture document →
-          </a>
-        </div>
-      </details>
-
-      <details class="doc-section">
-        <summary>Demo guide and release notes</summary>
-        <div class="doc-content">
-          <p>
-            Describes the Windows GUI demo release, suggested presentation path, runtime
-            expectations, limitations, and release boundaries.
-          </p>
-          <ul>
-            <li><a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/DEMO_GUIDE.md">Demo guide</a></li>
-            <li><a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/RELEASE_NOTES.md">Release notes</a></li>
-            <li><a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/TROUBLESHOOTING.md">Troubleshooting</a></li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="doc-section">
-        <summary>Evaluation reports</summary>
-        <div class="doc-content">
-          <p>
-            Links to the generated RepoGrounding reports and benchmark README. These are
-            codebase-context benchmarks for repository grounding, not autonomous repair claims.
-          </p>
-          <ul>
-            <li><a href="evals/repo_grounding_core/">RepoGrounding Core report</a></li>
-            <li><a href="evals/repo_grounding_plus/">RepoGrounding Plus report</a></li>
-            <li><a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/evals/README.md">Benchmark README</a></li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="doc-section">
-        <summary>Screenshots, diagrams, and video walkthrough</summary>
-        <div class="doc-content">
-          <p>
-            Screenshot and video guidance for demonstrating the native GUI, source-grounded
-            answers, telemetry surfaces, Context Lattice Engine, and evaluation reports.
-          </p>
-          <ul>
-            <li><a href="screenshots/cle_diagram.svg">Context Lattice Engine diagram</a></li>
-            <li><a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/SCREENSHOTS.md">Screenshots checklist</a></li>
-            <li><a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/VIDEO_WALKTHROUGH_SCRIPT.md">Video walkthrough script</a></li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="doc-section">
-        <summary>Security, privacy, limitations, and status</summary>
-        <div class="doc-content">
-          <p>
-            Explains what is public, what remains outside the public package, what the demo
-            does and does not claim, and the current project status.
-          </p>
-          <ul>
-            <li><a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/SECURITY_AND_PRIVACY.md">Security and privacy</a></li>
-            <li><a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/KNOWN_LIMITATIONS.md">Known limitations</a></li>
-            <li><a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/PROJECT_STATUS.md">Project status</a></li>
-            <li><a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/FAQ.md">FAQ</a></li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="doc-section">
-        <summary>Dependencies and build notes</summary>
-        <div class="doc-content">
-          <p>
-            High-level dependency and build-environment notes. The public repo does not
-            expose the full private build/source internals.
-          </p>
-          <ul>
-            <li><a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/DEPENDENCIES.md">Dependencies</a></li>
-            <li><a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/BUILD_WINDOWS.md">Build notes</a></li>
-          </ul>
-        </div>
-      </details>
     </div>
+
   </section>
 
-  <section id="release">
-    <h2>Demo release</h2>
+  <section id="private-review">
+
+    <h2>Technical review and enquiries</h2>
 
     <div class="card">
+
       <p>
-        The compiled Windows GUI demo is distributed through GitHub Releases rather
-        than committed directly into the repository. Download the latest release,
-        extract it locally, and run the included executable from the extracted folder.
+        Additional guided demonstrations and selected
+        technical review material may be available by
+        arrangement for legitimate professional or
+        commercial evaluation.
+        Confidential disclosures are subject to individual
+        approval and appropriate confidentiality arrangements.
+      </p>
+
+      <p>
+        Coeus AI is proprietary software. Source code,
+        internal implementation and development plans
+        remain private.
       </p>
 
       <div class="actions">
-        <a class="button primary" href="https://github.com/Joshsnz/coeus.ai/releases/latest">Download Latest Release</a>
-        <a class="button" href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/DEMO_GUIDE.md">Read Demo Guide</a>
-        <a class="button" href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/TROUBLESHOOTING.md">Troubleshooting</a>
+
+        <a class="button primary"
+           href="mailto:jlukeskelton@gmail.com">
+          Contact Joshua Skelton
+        </a>
+
+        <a class="button"
+           href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/PRIVATE_REVIEW_PACKAGE.md">
+          Review information
+        </a>
+
       </div>
+
     </div>
+
   </section>
 
-  <section id="boundary">
-    <h2>Release boundary</h2>
+  <section id="docs">
+
+    <h2>Documentation</h2>
+
+    <details open>
+
+      <summary>Project and technology</summary>
+
+      <ul>
+
+        <li>
+          <a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/PORTFOLIO_CASE_STUDY.md">
+            Case study
+          </a>
+        </li>
+
+        <li>
+          <a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/ARCHITECTURE.md">
+            Architecture overview
+          </a>
+        </li>
+
+        <li>
+          <a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/DEPENDENCIES.md">
+            Technology stack
+          </a>
+        </li>
+
+        <li>
+          <a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/PROJECT_STATUS.md">
+            Project status
+          </a>
+        </li>
+
+      </ul>
+
+    </details>
+
+    <details>
+
+      <summary>Demo and support</summary>
+
+      <ul>
+
+        <li>
+          <a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/DEMO_GUIDE.md">
+            Demo guide
+          </a>
+        </li>
+
+        <li>
+          <a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/RELEASE_NOTES.md">
+            Release notes
+          </a>
+        </li>
+
+        <li>
+          <a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/TROUBLESHOOTING.md">
+            Troubleshooting
+          </a>
+        </li>
+
+        <li>
+          <a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/FAQ.md">
+            FAQ
+          </a>
+        </li>
+
+      </ul>
+
+    </details>
+
+    <details>
+
+      <summary>Privacy, evaluation and licence</summary>
+
+      <ul>
+
+        <li>
+          <a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/SECURITY_AND_PRIVACY.md">
+            Security and privacy
+          </a>
+        </li>
+
+        <li>
+          <a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/KNOWN_LIMITATIONS.md">
+            Known limitations
+          </a>
+        </li>
+
+        <li>
+          <a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/evals/README.md">
+            Evaluation summaries
+          </a>
+        </li>
+
+        <li>
+          <a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/LICENCE.md">
+            Proprietary software notice
+          </a>
+        </li>
+
+      </ul>
+
+    </details>
+
+  </section>
+
+  <section id="release">
+
+    <h2>Windows demonstration release</h2>
 
     <div class="card">
-      <p>
-        Coeus AI is currently presented as a portfolio/demo release. The public
-        repository includes documentation, generated evaluation reports, release
-        material, screenshots/video planning notes, and public-facing project notes.
-      </p>
 
       <p>
-        It does not include the full proprietary source code, prompt internals, raw traces,
-        provider configuration, local project data, generated caches, or the headless runner.
+        Download and extract the complete release package,
+        then launch CoeusAI.exe.
+        Some functionality requires compatible model
+        configuration and API credentials.
+        Information may be transmitted to external model
+        providers depending on configuration.
+        This is a portfolio demonstration, not a
+        production-ready commercial release.
       </p>
 
-      <p>
-        A technical review package can be shared on request. That package contains
-        source-tree evidence, clean local metrics, architecture and technical study notes,
-        selected implementation evidence, screenshots, and evaluation material while
-        excluding secrets, environment files, local traces, build artifacts, and the full
-        proprietary source code.
-      </p>
+      <div class="actions">
+
+        <a class="button primary"
+           href="https://github.com/Joshsnz/coeus.ai/releases/latest">
+          Latest release
+        </a>
+
+      </div>
+
     </div>
+
   </section>
 
   <footer>
+
     <p>
-      Coeus AI:
-      <a href="https://github.com/Joshsnz/coeus.ai">GitHub repo</a> ·
-      <a href="https://github.com/Joshsnz/coeus.ai/releases/latest">latest release</a> ·
-      <a href="#impact">impact metrics</a> ·
-      <a href="#evals">evaluation summaries</a> ·
-      <a href="#grounding">grounding evidence</a> ·
-      <a href="#cle">Context Lattice Engine</a> ·
-      <a href="#private-review">technical review summary</a>
+      Copyright © 2026 Joshua Skelton. All rights reserved.
     </p>
+
     <p>
-      Return to main portfolio:
-      <a href="https://joshsnz.github.io/Joshnzportfolio/">Joshua Skelton portfolio</a>
+
+      <a href="https://joshsnz.github.io/Joshnzportfolio/">
+        Professional portfolio
+      </a>
+
+      ·
+
+      <a href="https://github.com/Joshsnz/coeus.ai">
+        GitHub
+      </a>
+
+      ·
+
+      <a href="https://github.com/Joshsnz/coeus.ai/blob/main/docs/LICENCE.md">
+        Licence
+      </a>
+
     </p>
+
   </footer>
+
 </main>
 </body>
 </html>
