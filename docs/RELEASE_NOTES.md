@@ -1,41 +1,44 @@
-# Release Notes
 
-## Coeus AI Portfolio Demo
+# Coeus AI — Release Notes
 
-### Status
+## Portfolio Demonstration Release
 
-- Native GUI build available
-- Binary demo packaged as `CoeusAI.exe`
-- Documentation package prepared
-- Source code remains private
-- Private/internal headless build is not included
+The public demonstration provides a compiled native Windows desktop application and selected supporting documentation.
 
-### Included
+## Included
 
-- `bin/CoeusAI.exe`
-- README
-- Architecture documentation
-- Build notes
+- Windows GUI demonstration
+- Application executable: `CoeusAI.exe`
+- Public project documentation
 - Demo guide
+- Technology overview
 - Portfolio case study
-- Dependency notes
-- Troubleshooting notes
-- Roadmap
-- Security and privacy notes
-- FAQ
+- Selected evaluation summaries
+- Security and privacy information
 - Known limitations
-- Screenshot and walkthrough templates
+- Troubleshooting guidance
 
-### Not Included
+## Not Included
 
-- Full source code
-- Private prompts
-- API keys
+- Proprietary source code
+- Internal architecture specifications
+- Private development infrastructure
+- API credentials
 - Internal datasets
-- Proprietary runtime details
-- Private build scripts
-- Headless executable or CLI evaluation runner
+- Proprietary algorithms and implementation material
 
-### Intended Use
+## Intended Use
 
-This release is intended for portfolio review, technical demonstration, and professional presentation of the GUI desktop application.
+This release is intended for professional portfolio review, technical demonstration, and evaluation of the application's publicly presented capabilities.
+
+Some functionality may require compatible model-provider configuration.
+
+## Download
+
+[Latest demonstration release](https://github.com/Joshsnz/coeus.ai/releases/latest)
+
+## Licence
+
+Coeus AI is proprietary software.
+
+See [Proprietary Software Notice](LICENCE.md).
