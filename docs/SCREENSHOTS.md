@@ -1,30 +1,26 @@
-# Screenshots
 
-Add screenshots for the public portfolio repository here.
+# Coeus AI — Public Screenshots
 
-Recommended screenshots:
+Public screenshots should demonstrate the application's user-facing capabilities.
 
-1. Main Coeus AI window
-2. Conversation view
-3. Project/context panel
-4. Evidence/debug panel
-5. Tool/settings panel
-6. Telemetry or activity view
+## Recommended Material
 
-Suggested file structure:
+- Main application window
+- Conversation interface
+- Model configuration interface
+- Project-aware assistance
+- Selected workflow demonstrations
+- Public evaluation summaries
 
-```text
-docs/assets/screenshots/
-├── 01-main-window.png
-├── 02-conversation-view.png
-├── 03-context-panel.png
-├── 04-evidence-panel.png
-├── 05-tools-settings.png
-└── 06-telemetry-view.png
-```
+## Publication Guidelines
 
-When images are added, embed them below:
+Screenshots should not expose:
 
-```md
-![Main window](assets/screenshots/01-main-window.png)
-```
+- API credentials
+- Private project information
+- Internal prompts
+- Proprietary implementation details
+- Raw diagnostic records
+- Internal architecture or data structures
+
+Use non-confidential demonstration data and review all images before publication.
