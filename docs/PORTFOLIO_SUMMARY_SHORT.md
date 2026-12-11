@@ -1,15 +1,28 @@
+
 # Coeus AI — Short Portfolio Summary
 
-**Coeus AI** is a native C++ desktop AI workspace for project-aware software assistance. It combines a custom Skia/SDL2 GUI, local project retrieval, tool execution, and structured telemetry.
+**Coeus AI** is an independently developed native C++ desktop workspace for context-aware AI assistance, local project interaction, and intelligent workflows.
 
-The project demonstrates:
+The application combines a custom graphical interface, configurable language model providers, and proprietary context management technology.
 
-- C++20 native desktop development
-- Custom Skia/SDL2 UI engineering
-- Project-aware AI assistant workflows
-- Retrieval and context assembly over local codebases
-- Tool execution and telemetry infrastructure
-- Windows build engineering with MSVC, CMake, Skia, SDL2, FAISS, SQLite, OpenSSL, and libcurl
-- Runtime design that also supports private/internal non-GUI testing builds
+## Capabilities
 
-The public repository is a GUI-only portfolio/demo release containing `CoeusAI.exe` and documentation. The full source code and private headless build remain private.
+- Native C++20 desktop application
+- Custom Skia/SDL2/OpenGL interface
+- Model-agnostic AI workspace
+- Local project awareness
+- Source-grounded assistance
+- Conversation continuity
+- Tool-assisted workflows
+- Runtime diagnostics
+- Automated behavioural evaluation
+
+## Portfolio Evidence
+
+The public demonstration includes a compiled Windows application, documentation, and selected evaluation results.
+
+Coeus demonstrates independent AI research and development, software architecture, native application engineering, and systematic evaluation of LLM-powered applications.
+
+The full source code, internal architecture, algorithms, and proprietary implementation remain private.
+
+**[Open Coeus AI →](https://joshsnz.github.io/coeus.ai/)**
