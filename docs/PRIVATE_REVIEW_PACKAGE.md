@@ -1,56 +1,24 @@
-# Private Codebase Review Package
 
-The public Coeus repository is intentionally a demo/documentation package. A separate private review package is available on request for code-level evaluation.
+# Technical Review
 
-## What the private package can include
+Coeus AI is proprietary software.
 
-- Clean local `scc` codebase metrics.
-- Source tree / file manifest evidence.
-- Source-level architecture notes.
-- Selected implementation evidence.
-- Public evidence links.
-- RepoGrounding evaluation context.
-- Selected screenshots of GUI, telemetry, and evaluation surfaces.
-- Optional selected source or broader source access depending on review context.
+The public repository contains selected material intended to demonstrate the application's capabilities and the engineering work behind it.
 
-## Clean source scan
+## Available Review Material
 
-A clean local scan of the private native C++ source tree excludes:
+Additional material may be available by arrangement for legitimate professional, commercial, or technical evaluation.
 
-- generated Tree-sitter parser code,
-- static assets and fonts,
-- build outputs,
-- cache directories,
-- vendor/external directories,
-- environment/secrets files.
+This may include:
 
-Clean scan summary:
+- Guided application demonstrations
+- Selected technical summaries
+- Sanitised evaluation results
+- Additional screenshots and walkthroughs
+- Discussion of engineering decisions and project development
 
-| Metric | Value |
-|---|---:|
-| Files analyzed | 364 |
-| Total lines | 181,781 |
-| Code lines | 144,110 |
-| Reported complexity | 36,717 |
-| C++ files | 177 |
-| Header files | 187 |
+## Confidentiality
 
-These figures are codebase-scale evidence. They are not presented as a quality score.
+Internal architecture specifications, source code, algorithms, prompts, development infrastructure, and other proprietary implementation material are not generally distributed.
 
-## What is excluded
-
-The private review package excludes:
-
-- `.env` files,
-- provider keys,
-- secret configuration,
-- private local traces,
-- generated caches,
-- build artifacts,
-- unnecessary binaries,
-- private project data,
-- and generated parser/static-asset noise.
-
-## Why this split exists
-
-The public package is for professional presentation. The private package is for reviewers who need code-level proof without exposing secrets, traces, local data, or implementation material to the public internet.
+Any disclosure of confidential technical material is subject to individual approval and appropriate confidentiality arrangements.
