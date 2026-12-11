@@ -1,41 +1,45 @@
-# Video Walkthrough Script
 
-## Goal
+# Coeus AI — Demonstration Walkthrough
 
-Create a short 2–4 minute walkthrough showing Coeus AI as a professional portfolio project.
+## Introduction
 
----
+Coeus AI is an independently developed native desktop workspace for context-aware AI assistance.
 
-## Suggested Script
+## Desktop Experience
 
-### 1. Introduction
+Demonstrate the custom graphical interface, conversation view, and application controls.
 
-“This is Coeus AI, a native C++ desktop AI workspace for project-aware software assistance.”
+## Model Configuration
 
-### 2. Native Desktop Interface
+Show the application's configurable AI model and provider capabilities without exposing credentials or private configuration.
 
-“The application uses a custom Skia/SDL2 interface rather than a web UI. The goal was to build a local-first desktop environment for interacting with AI over a software project.”
+## Project Awareness
 
-### 3. Public Demo Scope
+Demonstrate how Coeus can assist with understanding a local software project.
 
-“This public release contains the GUI desktop build. The private development environment also has a separate headless build for testing and evaluation, but that is not included in this demo package.”
+Example tasks include:
 
-### 4. Project-Aware Workflow
+- Explaining a project's purpose
+- Answering questions about project files
+- Comparing components
+- Continuing a project-related conversation
 
-“Instead of behaving like a generic chatbot, Coeus AI is designed to work with project context: file inventory, retrieval, summaries, evidence, tool output, and runtime state.”
+## Intelligent Workflows
 
-### 5. Evidence and Context
+Demonstrate selected user-facing workflow capabilities using non-confidential example data.
 
-“The assistant can use retrieved project context to answer targeted file questions, architecture questions, comparisons, and recent-change style questions.”
+## Evaluation
 
-### 6. Tooling and Runtime
+Present selected published evaluation results and explain their controlled prototype scope.
 
-“Behind the interface is a modular runtime layer, tool system, retrieval layer, model/provider layer, and telemetry system.”
+## Confidentiality
 
-### 7. Telemetry
+Public demonstrations should focus on application behaviour and user-facing capabilities.
 
-“The system records structured telemetry, activity data, and run artifacts so behavior can be inspected and debugged.”
+Do not expose proprietary implementation details, internal prompts, raw diagnostic records, source code, credentials, or private project information.
 
-### 8. Closing
+## Closing
 
-“This public release contains the compiled GUI demo and documentation. The full source remains private, but the project demonstrates native C++ application engineering, AI tooling architecture, retrieval systems, and Windows build integration.”
+Coeus AI demonstrates independent AI application development, native software engineering, and context-aware assistance.
+
+The public demonstration and selected documentation are available through the official project repository.
